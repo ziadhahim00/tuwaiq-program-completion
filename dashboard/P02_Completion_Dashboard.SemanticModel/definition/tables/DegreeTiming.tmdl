@@ -1,0 +1,47 @@
+table DegreeTiming
+	lineageTag: 740ab8c2-2a88-581c-ab9b-ba1953f2ca80
+
+	measure 'DegreeTiming: F3 Profile + Degree' = SUM(DegreeTiming[F3 Profile + Degree])
+		formatString: 0.000
+		lineageTag: 27c0530d-1dd3-599a-b579-b502f2ee07c2
+
+	measure 'DegreeTiming: F2 Profile (no degree field)' = SUM(DegreeTiming[F2 Profile (no degree field)])
+		formatString: 0.000
+		lineageTag: de85844c-957a-59e4-bbac-63e05a771cc8
+
+	column 'Share recorded late'
+		dataType: double
+		formatString: 0%
+		lineageTag: bed74960-a514-508c-8e41-bc121ae6e961
+		summarizeBy: none
+		sourceColumn: Share recorded late
+
+	column 'F3 Profile + Degree'
+		dataType: double
+		formatString: 0.000
+		lineageTag: f51e8ee1-cca4-50bb-8c93-7310a0a9fea6
+		summarizeBy: none
+		sourceColumn: F3 Profile + Degree
+
+	column 'F2 Profile (no degree field)'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c685f980-5512-52e5-9182-ddd12e9e3da4
+		summarizeBy: none
+		sourceColumn: F2 Profile (no degree field)
+
+	partition DegreeTiming = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Share recorded late" = number, #"F3 Profile + Degree" = number, #"F2 Profile (no degree field)" = number], {
+				        {0.0, 0.509381, 0.237473},
+				        {0.1, 0.468477, 0.237473},
+				        {0.25, 0.405277, 0.237473},
+				        {0.5, 0.310291, 0.237473},
+				        {0.75, 0.220449, 0.237473},
+				        {1.0, 0.147923, 0.237473}
+				    })
+				in
+				    Source
+

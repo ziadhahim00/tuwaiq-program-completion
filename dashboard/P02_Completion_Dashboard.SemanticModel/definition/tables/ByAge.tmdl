@@ -1,0 +1,60 @@
+table ByAge
+	lineageTag: 84e04afc-88d1-5ac9-bc16-5d2dd7279ca4
+
+	measure 'ByAge records' = SUM(ByAge[Records])
+		formatString: #,0
+		lineageTag: 5d8f6319-4c06-5f24-bf8d-95aaea7caad7
+
+	measure 'ByAge non-completions' = SUM(ByAge[Did not complete])
+		formatString: #,0
+		lineageTag: 583644f8-dd67-5c43-8745-6a60652ae6b5
+
+	measure 'ByAge rate' = DIVIDE(SUM(ByAge[Did not complete]), SUM(ByAge[Records]))
+		formatString: 0.0%
+		lineageTag: f32e5b2a-d68d-5b70-8004-8d20bc4e1e48
+
+	column Label
+		dataType: string
+		lineageTag: 7a4b3935-9b4f-54a6-a1c3-a01be2228f0b
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 706f28b1-fae8-5b15-aa7c-325ef162b011
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: fb3ace4a-d596-5521-968f-1a8f730b5b10
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Did not complete'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 49824d16-68ca-5d26-9e8f-fc49a7292e86
+		summarizeBy: none
+		sourceColumn: Did not complete
+
+	partition ByAge = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Records" = Int64.Type, #"Did not complete" = Int64.Type], {
+				        {"18–21", 1, 651, 147},
+				        {"22–24", 2, 2182, 327},
+				        {"25–27", 3, 1400, 206},
+				        {"28–30", 4, 814, 138},
+				        {"31–35", 5, 809, 109},
+				        {"36–40", 6, 357, 66},
+				        {"41+", 7, 200, 37},
+				        {"Not recorded", 8, 87, 9}
+				    })
+				in
+				    Source
+

@@ -1,0 +1,240 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "howto",
+  "position": {
+    "x": 822,
+    "y": 398,
+    "z": 6000,
+    "height": 280,
+    "width": 438,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Importance ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "is the PR-AUC lost when a feature is shuffled, averaged over three validation periods.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Coefficients ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "show association, not cause. Categories are relative and overlap, so sizes are not effects.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Stability is limited. ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Only 20 of the 40 F1 Strict terms present in all three fits kept one sign.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Category codes ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "come from the source file. Their full names were not provided.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E8EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,54 @@
+table ByDegree
+	lineageTag: 36a65d22-7055-5a0f-ac12-656f03a83c58
+
+	measure 'ByDegree records' = SUM(ByDegree[Records])
+		formatString: #,0
+		lineageTag: 589d56b2-c7fe-5994-b4aa-04206e7c4b53
+
+	measure 'ByDegree non-completions' = SUM(ByDegree[Did not complete])
+		formatString: #,0
+		lineageTag: 03cff71b-ebc6-5375-87cd-88bbb052690e
+
+	measure 'ByDegree rate' = DIVIDE(SUM(ByDegree[Did not complete]), SUM(ByDegree[Records]))
+		formatString: 0.0%
+		lineageTag: d7d1720a-5d93-5e76-b2ea-101fa95359bf
+
+	column Label
+		dataType: string
+		lineageTag: 0103db71-9a98-58a0-8549-2fedc11d47be
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: c5267f6f-573b-59fc-8d31-8847fed013c7
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4420f7e9-a31d-5cf6-b003-76864ca17193
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Did not complete'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1a40f32e-9922-5e79-9865-6f27c02c2252
+		summarizeBy: none
+		sourceColumn: Did not complete
+
+	partition ByDegree = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Records" = Int64.Type, #"Did not complete" = Int64.Type], {
+				        {"Degree completed", 2, 5160, 339},
+				        {"No degree", 1, 1340, 700}
+				    })
+				in
+				    Source
+

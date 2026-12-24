@@ -1,0 +1,266 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "about",
+  "position": {
+    "x": 334,
+    "y": 430,
+    "z": 10000,
+    "height": 246,
+    "width": 926,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this case study",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Question. ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Before a program starts, which enrollments are at risk of not completing?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Two separate experiments. ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Historical pages show the original random-split results. Temporal pages train on the past and score later cohorts. Their numbers must not be compared as one experiment.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Main finding. ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Under temporal evaluation, program and history features alone rank only a little better than chance. Most of the predictive power sits in one field, Completed Degree.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Use. ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Support and planning only. Predictions must never be used to accept or reject applicants.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Privacy. ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Every number here is an aggregate. Groups under 30 enrollments, or with fewer than 5 of either outcome, are pooled or left out.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E8EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

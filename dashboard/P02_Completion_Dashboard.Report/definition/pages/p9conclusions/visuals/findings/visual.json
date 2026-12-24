@@ -1,0 +1,240 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "findings",
+  "position": {
+    "x": 20,
+    "y": 84,
+    "z": 2000,
+    "height": 290,
+    "width": 614,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What the evidence supports",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "The way of testing changes the answer. ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The original random split and the temporal evaluation ask different questions; only the second matches use before a program starts.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Program and history features are not enough. ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "F1 Strict has PR-AUC 0.252 against a 0.154 base rate, with a wide interval (0.151 to 0.360).",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "Profile fields add no clear gain. ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "F2 vs F1: +0.020, interval from −0.015 to +0.057.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#3775BA"
+                    }
+                  },
+                  {
+                    "value": "One field carries the result. ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "F3 reaches PR-AUC 0.553. A rule using Completed Degree alone gets F1 0.573, against 0.591 for F3.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B2733"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E8EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

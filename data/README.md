@@ -1,0 +1,1 @@
+The enrollment data is not distributed here. See [DATA.md](../DATA.md) for its source and [REPRODUCE.md](../REPRODUCE.md) for the expected file. Everything in this folder except this note is ignored by Git.

@@ -1,0 +1,56 @@
+table HistoricalDecisions
+	lineageTag: 53505cf3-6045-5618-b310-80f3111d5bd9
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: ba4fb856-ae10-5d57-8d89-8aecac0c4a9e
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Decision
+		dataType: string
+		lineageTag: 5cfd109c-a40c-57c3-a0d1-5099113b87f8
+		summarizeBy: none
+		sourceColumn: Decision
+		sortByColumn: Order
+
+	column Ridge
+		dataType: string
+		lineageTag: 40e1be1a-2e1b-5984-87f0-fe6c36f56983
+		summarizeBy: none
+		sourceColumn: Ridge
+
+	column 'Random Forest'
+		dataType: string
+		lineageTag: 01bb19e3-89ed-51ba-8c09-ef2721d73ef3
+		summarizeBy: none
+		sourceColumn: Random Forest
+
+	column CatBoost
+		dataType: string
+		lineageTag: 99401de6-e5db-5b2c-9f4b-5717e1e786a4
+		summarizeBy: none
+		sourceColumn: CatBoost
+
+	partition HistoricalDecisions = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Order" = Int64.Type, #"Decision" = text, #"Ridge" = text, #"Random Forest" = text, #"CatBoost" = text], {
+				        {1, "Categorical encoding", "One-hot (categories with < 5 rows grouped)", "Frequency (share of rows)", "Native CatBoost categories"},
+				        {2, "Student history features", "✓ Used", "✓ Used", "✗ Not used (raised AUC, not F1)"},
+				        {3, "Program / cohort aggregates", "✓ Used", "✗ Not used", "✓ Used"},
+				        {4, "Target encoding (mean of Y per group, smoothing 10)", "Employment Status × Completed Degree", "Program ID; Main Category × Completed Degree", "Program ID × Start Date; Main Category × Completed Degree"},
+				        {5, "Feature selection (permutation importance)", "8 columns removed", "None", "None"},
+				        {6, "Missing numbers", "Filled with -1", "Filled with -1", "Filled with -1"},
+				        {7, "Scaling", "None (no scaler helped)", "Not needed (trees)", "Not needed (trees)"},
+				        {8, "Parameters", "Defaults", "criterion = entropy", "Defaults, 1,000 trees"},
+				        {9, "Sample weights", "None (all weightings lowered F1)", "None", "None"},
+				        {10, "Decision threshold (tuned on OOF)", "-0.198 (decision score)", "0.327", "0.260"},
+				        {11, "CV F1 (selection metric)", "0.641", "0.654", "0.657  ← best"},
+				        {12, "Test F1 (reported once)", "0.687", "0.693", "0.688"}
+				    })
+				in
+				    Source
+

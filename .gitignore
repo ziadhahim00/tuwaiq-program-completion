@@ -1,0 +1,11 @@
+# Enrollment records, individual scores and fitted models are never committed
+data/*
+!data/README.md
+runs/
+artifacts/*.csv
+*.joblib
+__pycache__/
+.pytest_cache/
+
+# Power BI local cache (contains loaded data)
+**/.pbi/

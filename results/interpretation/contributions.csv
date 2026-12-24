@@ -1,0 +1,71 @@
+feature_set,group,feature,contribution_sd
+F1_strict,Program,program_days,0.3147215012923084
+F1_strict,Start month,start_month_sin,0.2262304577438385
+F1_strict,Start month,start_month_cos,0.06198703216970586
+F1_strict,Prior history,prior_started_count,0.0707144868610719
+F1_strict,Prior history,prior_ongoing_count,0.043909703036773384
+F1_strict,Prior history,prior_same_category_count,0.03817934726518917
+F1_strict,Prior history,prior_same_program_count,0.0022546082206264207
+F1_strict,Prior history,days_since_last_start,0.24805629294212472
+F1_strict,Prior history,prior_finished_count,0.06274230363356684
+F1_strict,Prior history,days_since_last_end,0.3016648439512059
+F1_strict,Prior history,prior_noncompletion_count,0.10526603276330883
+F1_strict,Prior history,prior_noncompletion_rate,0.3933808137051285
+F1_strict,Program,program_main_category,0.21821884356708246
+F1_strict,Program,program_sub_category,0.3051536844064449
+F1_strict,Program,program_technology_type,0.0473570986095197
+F1_strict,Program,program_skill_level,0.1459796811988124
+F1_strict,Program,program_presentation_method,0.1526793763780627
+F2_profile,Program,program_days,0.22931918649539001
+F2_profile,Start month,start_month_sin,0.24139126762957405
+F2_profile,Start month,start_month_cos,0.041775745853385254
+F2_profile,Prior history,prior_started_count,0.06694265854454949
+F2_profile,Prior history,prior_ongoing_count,0.06674206718763442
+F2_profile,Prior history,prior_same_category_count,0.05161342413694296
+F2_profile,Prior history,prior_same_program_count,0.007411170143979541
+F2_profile,Prior history,days_since_last_start,0.18779840810766726
+F2_profile,Prior history,prior_finished_count,0.05321198295004706
+F2_profile,Prior history,days_since_last_end,0.2596549299204396
+F2_profile,Prior history,prior_noncompletion_count,0.09464187951267401
+F2_profile,Prior history,prior_noncompletion_rate,0.3451516587014421
+F2_profile,Student profile,age,0.05094081119312
+F2_profile,Student profile,degree_score_ratio,0.07938064560824486
+F2_profile,Program,program_main_category,0.1251077083865312
+F2_profile,Program,program_sub_category,0.14521612574710466
+F2_profile,Program,program_technology_type,0.03129128558250346
+F2_profile,Program,program_skill_level,0.13663130212798438
+F2_profile,Program,program_presentation_method,0.16937571752162667
+F2_profile,Student profile,education_level,0.11327273532727049
+F2_profile,Student profile,education_specialty,0.2131904760248268
+F2_profile,Student profile,college,0.04161746482940417
+F2_profile,Student profile,degree_score_system,0.055308459293511185
+F2_profile,Student profile,employment_status,0.15982685869097782
+F2_profile,Student profile,job_type,0.08266733892870765
+F2_profile,Student profile,still_working,0.05407862145670886
+F3_profile_degree,Program,program_days,0.23919225298524993
+F3_profile_degree,Start month,start_month_sin,0.28037883164125854
+F3_profile_degree,Start month,start_month_cos,0.07163320164338559
+F3_profile_degree,Prior history,prior_started_count,0.1131317755537273
+F3_profile_degree,Prior history,prior_ongoing_count,0.10457743222549323
+F3_profile_degree,Prior history,prior_same_category_count,0.044726264049045596
+F3_profile_degree,Prior history,prior_same_program_count,0.0036571585006072637
+F3_profile_degree,Prior history,days_since_last_start,0.27892584285528094
+F3_profile_degree,Prior history,prior_finished_count,0.0919451782773121
+F3_profile_degree,Prior history,days_since_last_end,0.22152658784762774
+F3_profile_degree,Prior history,prior_noncompletion_count,0.002536170872311347
+F3_profile_degree,Prior history,prior_noncompletion_rate,0.1615230245555288
+F3_profile_degree,Student profile,age,0.04858324112838064
+F3_profile_degree,Student profile,degree_score_ratio,0.1310107839667942
+F3_profile_degree,Program,program_main_category,0.18032823257897942
+F3_profile_degree,Program,program_sub_category,0.19842953102330496
+F3_profile_degree,Program,program_technology_type,0.062319603369981616
+F3_profile_degree,Program,program_skill_level,0.22054526961905624
+F3_profile_degree,Program,program_presentation_method,0.04545192961326748
+F3_profile_degree,Student profile,education_level,0.07891905255468736
+F3_profile_degree,Student profile,education_specialty,0.1635064797979944
+F3_profile_degree,Student profile,college,0.019651309396484278
+F3_profile_degree,Student profile,degree_score_system,0.049726704339572
+F3_profile_degree,Student profile,employment_status,0.18159025834957543
+F3_profile_degree,Student profile,job_type,0.11588096522435831
+F3_profile_degree,Student profile,still_working,0.07492277007499644
+F3_profile_degree,Completed degree,completed_degree,1.1843851889777641

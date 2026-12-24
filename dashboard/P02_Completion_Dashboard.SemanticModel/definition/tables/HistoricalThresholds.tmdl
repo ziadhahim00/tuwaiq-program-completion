@@ -1,0 +1,149 @@
+table HistoricalThresholds
+	lineageTag: c265a002-3e5d-55c9-a3ed-d027fbafcc1d
+
+	measure 'Historical TP' = VAR chosen = SELECTEDVALUE(HistoricalThresholds[Threshold], 0.26) RETURN CALCULATE(SUM(HistoricalThresholds[TP]), HistoricalThresholds[Threshold] = chosen)
+		formatString: #,0
+		lineageTag: 2724fad4-da49-568f-ae7d-010f5b54fde2
+
+	measure 'Historical FP' = VAR chosen = SELECTEDVALUE(HistoricalThresholds[Threshold], 0.26) RETURN CALCULATE(SUM(HistoricalThresholds[FP]), HistoricalThresholds[Threshold] = chosen)
+		formatString: #,0
+		lineageTag: 0a31af1a-c9ca-51ae-af41-26f5236a58a6
+
+	measure 'Historical FN' = VAR chosen = SELECTEDVALUE(HistoricalThresholds[Threshold], 0.26) RETURN CALCULATE(SUM(HistoricalThresholds[FN]), HistoricalThresholds[Threshold] = chosen)
+		formatString: #,0
+		lineageTag: 9792bd63-37b8-5b00-b87c-95d018900bc3
+
+	measure 'Historical TN' = VAR chosen = SELECTEDVALUE(HistoricalThresholds[Threshold], 0.26) RETURN CALCULATE(SUM(HistoricalThresholds[TN]), HistoricalThresholds[Threshold] = chosen)
+		formatString: #,0
+		lineageTag: 6b0c153a-484a-5a71-a03c-c7ab01d4fc69
+
+	measure 'Threshold in use' = SELECTEDVALUE(HistoricalThresholds[Threshold], 0.26)
+		formatString: 0.00
+		lineageTag: bf027fe5-3ac2-5516-a52c-eeef478fc0e8
+
+	measure 'Historical flagged' = [Historical TP] + [Historical FP]
+		formatString: #,0
+		lineageTag: 140712d4-8f5b-55c3-a5bd-ff8384df71a9
+
+	measure 'Historical precision' = DIVIDE([Historical TP], [Historical TP] + [Historical FP])
+		formatString: 0.000
+		lineageTag: f0be186f-1dc0-51cf-98d1-559d93aef6af
+
+	measure 'Historical recall' = DIVIDE([Historical TP], [Historical TP] + [Historical FN])
+		formatString: 0.000
+		lineageTag: d3f68dbe-9084-596c-8c82-c34e9c181cc5
+
+	measure 'Historical F1' = DIVIDE(2 * [Historical TP], 2 * [Historical TP] + [Historical FP] + [Historical FN])
+		formatString: 0.000
+		lineageTag: 91db6560-1996-537c-a66b-8b2cde601308
+
+	column Threshold
+		dataType: double
+		formatString: 0.00
+		lineageTag: cc939a7f-14d4-5329-a935-6bf0efbf5977
+		summarizeBy: none
+		sourceColumn: Threshold
+
+	column TP
+		dataType: int64
+		formatString: #,0
+		lineageTag: e58e225c-8796-5db0-bbca-360240d56b69
+		summarizeBy: none
+		sourceColumn: TP
+
+	column FP
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7828688c-ccbf-54f7-b321-a2021e4c906e
+		summarizeBy: none
+		sourceColumn: FP
+
+	column FN
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5a767457-0318-5706-be43-e1b73c35d2a1
+		summarizeBy: none
+		sourceColumn: FN
+
+	column TN
+		dataType: int64
+		formatString: #,0
+		lineageTag: f4d48c45-9d95-5a5d-9f0e-b2102285eca2
+		summarizeBy: none
+		sourceColumn: TN
+
+	partition HistoricalThresholds = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Threshold" = number, #"TP" = Int64.Type, #"FP" = Int64.Type, #"FN" = Int64.Type, #"TN" = Int64.Type], {
+				        {0.05, 188, 470, 20, 622},
+				        {0.06, 180, 397, 28, 695},
+				        {0.07, 178, 339, 30, 753},
+				        {0.08, 176, 290, 32, 802},
+				        {0.09, 173, 247, 35, 845},
+				        {0.1, 172, 215, 36, 877},
+				        {0.11, 170, 197, 38, 895},
+				        {0.12, 170, 174, 38, 918},
+				        {0.13, 170, 160, 38, 932},
+				        {0.14, 170, 149, 38, 943},
+				        {0.15, 169, 133, 39, 959},
+				        {0.16, 167, 125, 41, 967},
+				        {0.17, 164, 124, 44, 968},
+				        {0.18, 164, 117, 44, 975},
+				        {0.19, 164, 112, 44, 980},
+				        {0.2, 162, 107, 46, 985},
+				        {0.21, 160, 100, 48, 992},
+				        {0.22, 158, 96, 50, 996},
+				        {0.23, 156, 92, 52, 1000},
+				        {0.24, 155, 90, 53, 1002},
+				        {0.25, 155, 89, 53, 1003},
+				        {0.26, 153, 84, 55, 1008},
+				        {0.27, 152, 82, 56, 1010},
+				        {0.28, 150, 80, 58, 1012},
+				        {0.29, 150, 78, 58, 1014},
+				        {0.3, 148, 76, 60, 1016},
+				        {0.31, 147, 71, 61, 1021},
+				        {0.32, 143, 69, 65, 1023},
+				        {0.33, 142, 68, 66, 1024},
+				        {0.34, 142, 66, 66, 1026},
+				        {0.35, 141, 65, 67, 1027},
+				        {0.36, 138, 65, 70, 1027},
+				        {0.37, 133, 64, 75, 1028},
+				        {0.38, 131, 61, 77, 1031},
+				        {0.39, 130, 60, 78, 1032},
+				        {0.4, 126, 58, 82, 1034},
+				        {0.41, 125, 56, 83, 1036},
+				        {0.42, 122, 54, 86, 1038},
+				        {0.43, 119, 54, 89, 1038},
+				        {0.44, 115, 54, 93, 1038},
+				        {0.45, 110, 53, 98, 1039},
+				        {0.46, 108, 50, 100, 1042},
+				        {0.47, 106, 48, 102, 1044},
+				        {0.48, 102, 47, 106, 1045},
+				        {0.49, 98, 44, 110, 1048},
+				        {0.5, 95, 42, 113, 1050},
+				        {0.51, 94, 40, 114, 1052},
+				        {0.52, 93, 40, 115, 1052},
+				        {0.53, 92, 39, 116, 1053},
+				        {0.54, 91, 39, 117, 1053},
+				        {0.55, 88, 37, 120, 1055},
+				        {0.56, 88, 35, 120, 1057},
+				        {0.57, 86, 32, 122, 1060},
+				        {0.58, 82, 32, 126, 1060},
+				        {0.59, 81, 31, 127, 1061},
+				        {0.6, 80, 31, 128, 1061},
+				        {0.61, 79, 30, 129, 1062},
+				        {0.62, 78, 30, 130, 1062},
+				        {0.63, 76, 28, 132, 1064},
+				        {0.64, 76, 27, 132, 1065},
+				        {0.65, 73, 25, 135, 1067},
+				        {0.66, 68, 23, 140, 1069},
+				        {0.67, 66, 20, 142, 1072},
+				        {0.68, 61, 17, 147, 1075},
+				        {0.69, 61, 17, 147, 1075},
+				        {0.7, 60, 15, 148, 1077}
+				    })
+				in
+				    Source
+

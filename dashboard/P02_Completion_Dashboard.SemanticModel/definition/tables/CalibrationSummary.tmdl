@@ -1,0 +1,85 @@
+table CalibrationSummary
+	lineageTag: eee62800-b55c-5468-ba5a-96c007e4c438
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 2dfa8b35-5307-508b-9b4d-b6986e8351df
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Model
+		dataType: string
+		lineageTag: 6252f116-ea87-5a03-bbcb-6a61c3b567c5
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Period
+		dataType: string
+		lineageTag: 11aad862-306d-513e-b22f-1a5b2f661eae
+		summarizeBy: none
+		sourceColumn: Period
+
+	column 'Mean predicted'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 83f208cc-88d8-586c-935f-2abd1b91be99
+		summarizeBy: none
+		sourceColumn: Mean predicted
+
+	column Observed
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f403e1a0-3610-5f4c-bb9c-2c59060566d5
+		summarizeBy: none
+		sourceColumn: Observed
+
+	column 'Brier score'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5cecb061-5826-53e3-b30d-73af8ebafe6b
+		summarizeBy: none
+		sourceColumn: Brier score
+
+	column 'Brier skill'
+		dataType: double
+		formatString: +0.00;-0.00
+		lineageTag: c0daa8dd-46fc-5ca1-8019-a37e1fc22e46
+		summarizeBy: none
+		sourceColumn: Brier skill
+
+	column 'Slope (ideal 1)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 15cd8965-4386-5216-9731-7fb292476f7f
+		summarizeBy: none
+		sourceColumn: Slope (ideal 1)
+
+	column 'Slope 95% CI'
+		dataType: string
+		lineageTag: 6fec5a21-4187-5858-85ba-f8f3bd361f22
+		summarizeBy: none
+		sourceColumn: Slope 95% CI
+		sortByColumn: Order
+
+	partition CalibrationSummary = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Order" = Int64.Type, #"Model" = text, #"Period" = text, #"Mean predicted" = number, #"Observed" = number, #"Brier score" = number, #"Brier skill" = number, #"Slope (ideal 1)" = number, #"Slope 95% CI" = text], {
+				        {1, "F1 Strict", "All validation", 0.16694, 0.153866, 0.136481, -0.048317, 0.081854, "[-0.06, 0.37]"},
+				        {2, "F1 Strict", "Jan-Mar 2023", 0.173278, 0.18094, 0.165029, -0.113552, -0.025624, "[-0.12, 0.30]"},
+				        {3, "F1 Strict", "Apr-Jun 2023", 0.190696, 0.171293, 0.14621, -0.029998, 0.239502, "[-0.02, 0.65]"},
+				        {4, "F1 Strict", "Jul-Sep 2023", 0.130923, 0.095928, 0.085258, 0.016922, 0.936009, "[0.58, 1.38]"},
+				        {5, "F2 Profile", "All validation", 0.150566, 0.153866, 0.131203, -0.007771, 0.236412, "[0.01, 0.51]"},
+				        {6, "F2 Profile", "Jan-Mar 2023", 0.146373, 0.18094, 0.154215, -0.040582, 0.073859, "[-0.09, 0.48]"},
+				        {7, "F2 Profile", "Apr-Jun 2023", 0.182337, 0.171293, 0.143212, -0.008882, 0.304643, "[0.04, 0.65]"},
+				        {8, "F2 Profile", "Jul-Sep 2023", 0.120204, 0.095928, 0.085156, 0.018098, 0.861168, "[0.54, 1.29]"},
+				        {9, "F3 Profile + Degree", "All validation", 0.163741, 0.153866, 0.101323, 0.221736, 0.680385, "[0.52, 0.87]"},
+				        {10, "F3 Profile + Degree", "Jan-Mar 2023", 0.123723, 0.18094, 0.11201, 0.244203, 0.657927, "[0.35, 1.06]"},
+				        {11, "F3 Profile + Degree", "Apr-Jun 2023", 0.216406, 0.171293, 0.111432, 0.214998, 0.717464, "[0.48, 0.97]"},
+				        {12, "F3 Profile + Degree", "Jul-Sep 2023", 0.159883, 0.095928, 0.074768, 0.137883, 1.010311, "[0.80, 1.33]"}
+				    })
+				in
+				    Source
+

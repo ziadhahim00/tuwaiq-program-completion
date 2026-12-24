@@ -1,0 +1,109 @@
+table HistoricalMetrics
+	lineageTag: ee57c156-7be8-533e-88e5-3e8b324a74b0
+
+	measure 'HistoricalMetrics: CV F1' = SUM(HistoricalMetrics[CV F1])
+		formatString: 0.000
+		lineageTag: fe09a149-8629-5129-823d-fb06b203c927
+
+	measure 'HistoricalMetrics: Test F1' = SUM(HistoricalMetrics[Test F1])
+		formatString: 0.000
+		lineageTag: 23d46425-7c1d-58f8-befe-d594c415ae82
+
+	measure 'HistoricalMetrics: Precision' = SUM(HistoricalMetrics[Precision])
+		formatString: 0.000
+		lineageTag: 48adb106-fceb-5344-8090-40db811b47da
+
+	measure 'HistoricalMetrics: Recall' = SUM(HistoricalMetrics[Recall])
+		formatString: 0.000
+		lineageTag: 1fe98d14-e49d-5589-ae48-a887c946a013
+
+	measure 'HistoricalMetrics: PR-AUC' = SUM(HistoricalMetrics[PR-AUC])
+		formatString: 0.000
+		lineageTag: 69818ba1-e869-50a6-97b7-188cb33486c4
+
+	measure 'HistoricalMetrics: ROC AUC' = SUM(HistoricalMetrics[ROC AUC])
+		formatString: 0.000
+		lineageTag: adc271d8-43ec-5eb6-9a05-2252dceefbf4
+
+	measure 'HistoricalMetrics: Accuracy' = SUM(HistoricalMetrics[Accuracy])
+		formatString: 0.000
+		lineageTag: dfe596e4-4d28-5215-b44b-43a48ad8b060
+
+	column Label
+		dataType: string
+		lineageTag: 80b1c504-a7a4-545c-8418-3c9658776964
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: ae5ae12a-af46-5308-b453-7eb980d3153b
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'CV F1'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5f61938b-0e24-5f5d-983b-b3dc79a87e8a
+		summarizeBy: none
+		sourceColumn: CV F1
+
+	column 'Test F1'
+		dataType: double
+		formatString: 0.000
+		lineageTag: ad50be83-e1a1-5113-882a-fa81b1916e6d
+		summarizeBy: none
+		sourceColumn: Test F1
+
+	column Precision
+		dataType: double
+		formatString: 0.000
+		lineageTag: 39587086-287a-5a1b-93ff-470b84368c30
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.000
+		lineageTag: bf65be1e-26a7-5ca7-ab80-d9ee9d7aae85
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column 'PR-AUC'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 8f3a3dc7-9e37-5093-b311-c5cf5b75dbff
+		summarizeBy: none
+		sourceColumn: PR-AUC
+
+	column 'ROC AUC'
+		dataType: double
+		formatString: 0.000
+		lineageTag: cf0a1baf-2086-526e-a5e0-e5748bc022da
+		summarizeBy: none
+		sourceColumn: ROC AUC
+
+	column Accuracy
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1d53671c-81bf-52bd-a921-adc54e08c135
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	partition HistoricalMetrics = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"CV F1" = number, #"Test F1" = number, #"Precision" = number, #"Recall" = number, #"PR-AUC" = number, #"ROC AUC" = number, #"Accuracy" = number], {
+				        {"Ridge", 1, 0.640842, 0.686775, 0.663677, 0.711538, 0.666, 0.901222, 0.896154},
+				        {"Random Forest", 2, 0.65417, 0.693208, 0.675799, 0.711538, 0.71, 0.914038, 0.899231},
+				        {"CatBoost", 3, 0.657298, 0.68764, 0.64557, 0.735577, 0.659, 0.888628, 0.893077},
+				        {"Average of 3", 4, 0.656942, 0.712389, 0.659836, 0.774038, 0.691, 0.910829, 0.9},
+				        {"Degree rule (baseline)", 5, 0.587, 0.592902, 0.523985, 0.682692, 0.40849, 0.78228, 0.85},
+				        {"Flag everyone (baseline)", 6, null, 0.275862, 0.16, 1.0, 0.16, 0.5, 0.16}
+				    })
+				in
+				    Source
+

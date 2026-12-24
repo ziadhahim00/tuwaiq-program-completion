@@ -1,0 +1,143 @@
+{
+  "protocol_sha256": "705ba36e0be96a432b0c381fda076a74aab050bd6af6b7bbc9c02577ed43da22",
+  "selected": {
+    "F1_strict": {
+      "family": "logistic_regression",
+      "params": {
+        "C": 1.0
+      },
+      "mean_validation_ap": 0.22822995617066186,
+      "threshold": 0.21338646785082876,
+      "threshold_records": 3919,
+      "pooled_validation": {
+        "records": 3919,
+        "y1": 603,
+        "positive_rate": 0.15386578208726717,
+        "ap": 0.22381258853504823,
+        "roc_auc": 0.5624553649124702,
+        "f1": 0.28004667444574094,
+        "precision": 0.21602160216021601,
+        "recall": 0.39800995024875624,
+        "accuracy": 0.6851237560602195,
+        "share_flagged": 0.28349068639959174,
+        "tp": 240,
+        "fp": 871,
+        "fn": 363,
+        "tn": 2445
+      },
+      "best_of_each_family": {
+        "logistic_regression": {
+          "params": {
+            "C": 1.0
+          },
+          "mean_validation_ap": 0.22822995617066186
+        },
+        "random_forest": {
+          "params": {
+            "min_samples_leaf": 5
+          },
+          "mean_validation_ap": 0.22406409975117048
+        },
+        "catboost": {
+          "params": {
+            "depth": 4,
+            "l2_leaf_reg": 10
+          },
+          "mean_validation_ap": 0.22238153343223713
+        }
+      }
+    },
+    "F2_profile": {
+      "family": "logistic_regression",
+      "params": {
+        "C": 0.1
+      },
+      "mean_validation_ap": 0.2374732320018472,
+      "threshold": 0.10802187504035334,
+      "threshold_records": 3919,
+      "pooled_validation": {
+        "records": 3919,
+        "y1": 603,
+        "positive_rate": 0.15386578208726717,
+        "ap": 0.2359674181122688,
+        "roc_auc": 0.5914781740673393,
+        "f1": 0.2920013971358715,
+        "precision": 0.18495575221238938,
+        "recall": 0.693200663349917,
+        "accuracy": 0.4827762184230671,
+        "share_flagged": 0.5766777239091605,
+        "tp": 418,
+        "fp": 1842,
+        "fn": 185,
+        "tn": 1474
+      },
+      "best_of_each_family": {
+        "logistic_regression": {
+          "params": {
+            "C": 0.1
+          },
+          "mean_validation_ap": 0.2374732320018472
+        },
+        "random_forest": {
+          "params": {
+            "min_samples_leaf": 5
+          },
+          "mean_validation_ap": 0.24096123253670498
+        },
+        "catboost": {
+          "params": {
+            "depth": 4,
+            "l2_leaf_reg": 10
+          },
+          "mean_validation_ap": 0.223966157698401
+        }
+      }
+    },
+    "F3_profile_degree": {
+      "family": "logistic_regression",
+      "params": {
+        "C": 0.1
+      },
+      "mean_validation_ap": 0.509381142694636,
+      "threshold": 0.32201410309369044,
+      "threshold_records": 3919,
+      "pooled_validation": {
+        "records": 3919,
+        "y1": 603,
+        "positive_rate": 0.15386578208726717,
+        "ap": 0.4953162534826841,
+        "roc_auc": 0.7726616215264649,
+        "f1": 0.5617469879518072,
+        "precision": 0.5144827586206897,
+        "recall": 0.6185737976782753,
+        "accuracy": 0.8514927277366675,
+        "share_flagged": 0.1849961724929829,
+        "tp": 373,
+        "fp": 352,
+        "fn": 230,
+        "tn": 2964
+      },
+      "best_of_each_family": {
+        "logistic_regression": {
+          "params": {
+            "C": 0.1
+          },
+          "mean_validation_ap": 0.509381142694636
+        },
+        "random_forest": {
+          "params": {
+            "min_samples_leaf": 15
+          },
+          "mean_validation_ap": 0.5005343922348318
+        },
+        "catboost": {
+          "params": {
+            "depth": 4,
+            "l2_leaf_reg": 10
+          },
+          "mean_validation_ap": 0.4854325120916281
+        }
+      }
+    }
+  }
+}

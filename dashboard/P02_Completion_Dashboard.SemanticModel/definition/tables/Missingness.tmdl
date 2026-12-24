@@ -1,0 +1,57 @@
+table Missingness
+	lineageTag: db82b598-aea6-50c1-a232-974da5adc9fc
+
+	measure 'Missingness: Missing share' = SUM(Missingness[Missing share])
+		formatString: 0.0%
+		lineageTag: 122efa32-7634-54c2-a9b5-5108f385d44c
+
+	column Label
+		dataType: string
+		lineageTag: cd81eff7-5dee-5a6f-8994-ae91214862d5
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 4946f956-ecaa-5c1c-bc44-242698074c8d
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'Missing share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6b9bac12-b9ca-5a35-86e5-5fed941bb2f1
+		summarizeBy: none
+		sourceColumn: Missing share
+
+	column Note
+		dataType: string
+		lineageTag: 730b2a49-832e-520b-975f-e7a73fad69cf
+		summarizeBy: none
+		sourceColumn: Note
+
+	partition Missingness = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Missing share" = number, #"Note" = text], {
+				        {"Still Working", 1, 0.697692, "Missing in exactly the same rows as Job Type"},
+				        {"Job Type", 2, 0.697692, "Mostly ""not applicable"" (graduates, freelancers, no status)"},
+				        {"College", 3, 0.594154, "Not inferred from specialty to avoid inventing data"},
+				        {"Technology Type", 4, 0.455077, "Missing for whole programs; not imputed"},
+				        {"Program Skill Level", 5, 0.253077, "Missing for whole programs; not imputed"},
+				        {"Program Sub-category", 6, 0.141538, "Missing for whole programs; cannot be filled"},
+				        {"Employment Status", 7, 0.085692, "Left missing"},
+				        {"Education Specialty", 8, 0.052308, "Includes 68 non-specialty values set to missing"},
+				        {"Degree Score", 9, 0.019231, "Includes 49 unreliable scores set to missing"},
+				        {"Age", 10, 0.013385, "Left missing; no imputation"},
+				        {"Degree Score Scale", 11, 0.011692, "Missing only where the score is missing"},
+				        {"Education Level", 12, 0.003385, "Specialty is also missing in these rows"},
+				        {"Home City", 13, 0.000308, "Region is missing too; cannot be inferred"},
+				        {"Home Region", 14, 0.000308, "City is missing too; cannot be inferred"}
+				    })
+				in
+				    Source
+

@@ -1,0 +1,57 @@
+table CleaningDecisions
+	lineageTag: 4da04ae5-189b-54a6-8d98-b78aeb9eba5a
+
+	measure 'CleaningDecisions: Rows affected' = SUM(CleaningDecisions[Rows affected])
+		formatString: #,0
+		lineageTag: d4c6dd82-ba1b-5659-baca-c7b8d8811039
+
+	column Label
+		dataType: string
+		lineageTag: 116c4e97-046b-5878-820c-a806b782df60
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: ca6c406e-1051-5b70-8990-3b0888a8f04a
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Status
+		dataType: string
+		lineageTag: ae1b714e-c4c6-5d89-ab7e-fa49218cfa7d
+		summarizeBy: none
+		sourceColumn: Status
+
+	column 'Rows affected'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 07445568-f91e-562d-87c5-4ed5297d1750
+		summarizeBy: none
+		sourceColumn: Rows affected
+
+	column 'What was done'
+		dataType: string
+		lineageTag: fee6ad1f-0fbb-5c63-9a19-6802a4c0f554
+		summarizeBy: none
+		sourceColumn: What was done
+		sortByColumn: Order
+
+	partition CleaningDecisions = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Status" = text, #"Rows affected" = Int64.Type, #"What was done" = text], {
+				        {"Exact duplicate rows", 1, "Removed", 48, "6,548 raw rows → 6,500 kept. Verified in the cleaning notebook."},
+				        {"Specialty names standardised", 2, "Corrected", 968, "Explicit value-by-value dictionary (specialty_mapping.csv); 746 → 335 distinct names."},
+				        {"City spellings unified", 3, "Corrected", 91, "Four cities written two ways merged (e.g. Holy Capital → Makkah, 66 rows)."},
+				        {"Non-specialty text in specialty", 4, "Set to missing", 68, "Not a field of study (e.g. university names); original kept in a helper column."},
+				        {"Unreliable degree scores", 5, "Set to missing", 49, "43 zeros, 2 above their scale, 4 scale mismatches; original kept. Verified in data."},
+				        {"Same student + same program repeated", 6, "Flagged for review", 155, "77 student–program pairs. Rows kept, only flagged. Verified in data."},
+				        {"Conflicting Y for same student + program", 7, "Flagged for review", 79, "39 pairs. NOT resolved: no evidence which Y is right; no Y was changed."}
+				    })
+				in
+				    Source
+

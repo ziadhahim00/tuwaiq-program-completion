@@ -1,0 +1,45 @@
+table F1Importance
+	lineageTag: e9997a0a-eff2-5a92-bba0-e5342f4f9052
+
+	measure 'F1Importance: PR-AUC drop' = SUM(F1Importance[PR-AUC drop])
+		formatString: 0.000
+		lineageTag: 67245f1c-d6fd-57d4-ba65-465ab0ccf8ab
+
+	column Label
+		dataType: string
+		lineageTag: 0defc4eb-2bd4-5bf5-a989-ebd5da7190da
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: d8e4a0ec-037d-5fba-9f82-e6242be85d98
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'PR-AUC drop'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c9c57a4b-e15a-5ce8-a641-f38d7fc42eb6
+		summarizeBy: none
+		sourceColumn: PR-AUC drop
+
+	partition F1Importance = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"PR-AUC drop" = number], {
+				        {"Prior non-completion rate", 1, 0.058357},
+				        {"Days since last start", 2, 0.041939},
+				        {"Days since last end", 3, 0.028158},
+				        {"Program length", 4, 0.024104},
+				        {"Main category", 5, 0.012161},
+				        {"Delivery method", 6, 0.010956},
+				        {"Prior in same category", 7, 0.008268},
+				        {"Sub-category", 8, 0.005109}
+				    })
+				in
+				    Source
+

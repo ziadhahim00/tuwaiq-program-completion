@@ -1,0 +1,70 @@
+table F1Slices
+	lineageTag: 7a50d550-2a2c-5f4e-b0bc-7db49376a680
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 6e8846ec-05c0-5368-afd2-7f671b16d4ff
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Group
+		dataType: string
+		lineageTag: 97613688-86b8-5c03-990b-f6305cdd0431
+		summarizeBy: none
+		sourceColumn: Group
+		sortByColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 078ea571-06be-5c2d-ab1b-33cba773cf2d
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Actual rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 20cc2e46-629f-5c4b-ad70-90e605b144e3
+		summarizeBy: none
+		sourceColumn: Actual rate
+
+	column Precision
+		dataType: double
+		formatString: 0.00
+		lineageTag: cd6cee4e-5c26-5c6a-8208-923698d374d8
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.00
+		lineageTag: 28b6a8e1-e5b8-5ce1-b2dd-b1ea59a10938
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column 'PR-AUC'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8d60eeff-c374-5cfb-bd7f-a093978c7d4e
+		summarizeBy: none
+		sourceColumn: PR-AUC
+
+	partition F1Slices = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Order" = Int64.Type, #"Group" = text, #"Records" = Int64.Type, #"Actual rate" = number, #"Precision" = number, #"Recall" = number, #"PR-AUC" = number], {
+				        {1, "New student", 3275, 0.147786, 0.200624, 0.39876, 0.187238},
+				        {2, "Returning student", 644, 0.184783, 0.315436, 0.394958, 0.345005},
+				        {3, "In person", 3006, 0.138723, 0.201429, 0.338129, 0.191434},
+				        {4, "Remote", 913, 0.203724, 0.240876, 0.532258, 0.292708},
+				        {5, "1-5 days", 1671, 0.197487, 0.215818, 0.487879, 0.235882},
+				        {6, "6-12 days", 1131, 0.13351, 0.245847, 0.490066, 0.268318},
+				        {7, "13-30 days", 506, 0.128458, 0.067797, 0.061538, 0.140462},
+				        {8, "31-60 days", 545, 0.082569, 0.2, 0.022222, 0.090275},
+				        {9, "61+ days", 66, 0.181818, null, 0.0, 0.159905}
+				    })
+				in
+				    Source
+

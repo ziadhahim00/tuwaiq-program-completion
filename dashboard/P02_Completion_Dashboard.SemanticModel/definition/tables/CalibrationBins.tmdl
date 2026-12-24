@@ -1,0 +1,94 @@
+table CalibrationBins
+	lineageTag: c2159baa-6c26-5faa-b9d4-43dab281061f
+
+	measure 'CalibrationBins: F1 Strict predicted' = SUM(CalibrationBins[F1 Strict predicted])
+		formatString: 0%
+		lineageTag: b21bd470-f70d-5779-8dd3-443afc1f856f
+
+	measure 'CalibrationBins: F1 Strict observed' = SUM(CalibrationBins[F1 Strict observed])
+		formatString: 0%
+		lineageTag: 1e2d7aea-4300-5ad7-a8fd-8542805f5407
+
+	measure 'CalibrationBins: F2 Profile predicted' = SUM(CalibrationBins[F2 Profile predicted])
+		formatString: 0%
+		lineageTag: bce49626-3bdb-5d88-88fe-d830bdcaf74d
+
+	measure 'CalibrationBins: F2 Profile observed' = SUM(CalibrationBins[F2 Profile observed])
+		formatString: 0%
+		lineageTag: 3cb70dc9-8c9b-572d-af43-ff38eb586bb0
+
+	measure 'CalibrationBins: F3 Profile + Degree predicted' = SUM(CalibrationBins[F3 Profile + Degree predicted])
+		formatString: 0%
+		lineageTag: 96ab1375-0b40-5d9c-a406-1b2fa7528bdf
+
+	measure 'CalibrationBins: F3 Profile + Degree observed' = SUM(CalibrationBins[F3 Profile + Degree observed])
+		formatString: 0%
+		lineageTag: 9e9df5d9-83f6-53af-92aa-ca4420898b8e
+
+	column 'Score group'
+		dataType: int64
+		lineageTag: eaa089e3-b8a1-507e-bed7-711aca64b41d
+		summarizeBy: none
+		sourceColumn: Score group
+
+	column 'F1 Strict predicted'
+		dataType: double
+		formatString: 0%
+		lineageTag: b377e51e-2799-526b-bd0c-7a77f3dccc62
+		summarizeBy: none
+		sourceColumn: F1 Strict predicted
+
+	column 'F1 Strict observed'
+		dataType: double
+		formatString: 0%
+		lineageTag: 9998f7b7-20b9-5f35-90f4-d250f10864d7
+		summarizeBy: none
+		sourceColumn: F1 Strict observed
+
+	column 'F2 Profile predicted'
+		dataType: double
+		formatString: 0%
+		lineageTag: 370f6516-c500-5c13-a2f5-b486ab776e30
+		summarizeBy: none
+		sourceColumn: F2 Profile predicted
+
+	column 'F2 Profile observed'
+		dataType: double
+		formatString: 0%
+		lineageTag: 3b20aea7-22c9-5879-a5c7-74ded4483de0
+		summarizeBy: none
+		sourceColumn: F2 Profile observed
+
+	column 'F3 Profile + Degree predicted'
+		dataType: double
+		formatString: 0%
+		lineageTag: 379ac31f-5409-5479-9428-8cdbb071896f
+		summarizeBy: none
+		sourceColumn: F3 Profile + Degree predicted
+
+	column 'F3 Profile + Degree observed'
+		dataType: double
+		formatString: 0%
+		lineageTag: abde9e1c-ee76-5a9f-b356-febd994ea172
+		summarizeBy: none
+		sourceColumn: F3 Profile + Degree observed
+
+	partition CalibrationBins = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Score group" = Int64.Type, #"F1 Strict predicted" = number, #"F1 Strict observed" = number, #"F2 Profile predicted" = number, #"F2 Profile observed" = number, #"F3 Profile + Degree predicted" = number, #"F3 Profile + Degree observed" = number], {
+				        {1, 0.017913, 0.11399, 0.022164, 0.127877, 0.010593, 0.099744},
+				        {2, 0.046133, 0.107527, 0.050616, 0.104592, 0.024033, 0.063776},
+				        {3, 0.075993, 0.211581, 0.072679, 0.102041, 0.033497, 0.071429},
+				        {4, 0.099784, 0.092697, 0.092673, 0.119898, 0.043171, 0.033163},
+				        {5, 0.122141, 0.1475, 0.113195, 0.160714, 0.054925, 0.061224},
+				        {6, 0.146606, 0.098958, 0.135398, 0.142857, 0.07198, 0.045918},
+				        {7, 0.185617, 0.116162, 0.163048, 0.130102, 0.101837, 0.048469},
+				        {8, 0.224257, 0.219388, 0.19715, 0.178571, 0.192976, 0.132653},
+				        {9, 0.307057, 0.177778, 0.250031, 0.19898, 0.416725, 0.395408},
+				        {10, 0.447479, 0.237467, 0.40838, 0.272959, 0.687284, 0.586735}
+				    })
+				in
+				    Source
+

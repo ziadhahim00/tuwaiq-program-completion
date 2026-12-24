@@ -1,0 +1,51 @@
+table RankingAbility
+	lineageTag: 4ec3de1c-9f3b-5899-9ccf-652283927b08
+
+	measure 'RankingAbility: Within the same cohort' = SUM(RankingAbility[Within the same cohort])
+		formatString: 0.000
+		lineageTag: afd32977-36e6-5762-97f6-d0f2526fd4e0
+
+	measure 'RankingAbility: Between cohorts' = SUM(RankingAbility[Between cohorts])
+		formatString: 0.000
+		lineageTag: e5a65496-155c-53c0-9951-b0c83605b09a
+
+	column System
+		dataType: string
+		lineageTag: ea8803a4-dfe4-5de4-bcb3-d8c51b331ea4
+		summarizeBy: none
+		sourceColumn: System
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 332414e4-8c67-54b8-afb5-2ec335fb68aa
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'Within the same cohort'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 7a35acbf-156e-520d-9c65-7213db0e0fa7
+		summarizeBy: none
+		sourceColumn: Within the same cohort
+
+	column 'Between cohorts'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 39098a1c-894a-58ae-9bf5-8850978d417d
+		summarizeBy: none
+		sourceColumn: Between cohorts
+
+	partition RankingAbility = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"System" = text, #"Order" = Int64.Type, #"Within the same cohort" = number, #"Between cohorts" = number], {
+				        {"F1 Strict", 1, 0.516104, 0.581425},
+				        {"F2 Profile", 2, 0.547555, 0.59987},
+				        {"F3 Profile + Degree", 3, 0.805992, 0.794512}
+				    })
+				in
+				    Source
+

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p5temporal",
+  "displayName": "Temporal Evaluation",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "slSystem",
+      "target": "apBar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slSystem",
+      "target": "f1Bar",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slSystem",
+      "target": "metricsTable",
+      "type": "NoFilter"
+    }
+  ]
+}

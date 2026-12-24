@@ -1,0 +1,16 @@
+{
+  "source": {
+    "file": "train_clean_v2.csv",
+    "sha256": "8e4b5b40f6a48d9ad5afe3e51afe71ebd03343b568bc993455ea12c4ef5d8288"
+  },
+  "protocol_sha256": "705ba36e0be96a432b0c381fda076a74aab050bd6af6b7bbc9c02577ed43da22",
+  "outputs": {
+    "artifacts/features.csv": "096f518c5de984dbc75f28346a847eef29d62d25d1962a3b287f489126a0059e",
+    "artifacts/target.csv": "d8ebc228b2cb1a10c9cf19c4ecac3cfccd3dac5a35e0b1aa1940d5f61261f090",
+    "artifacts/audit.csv": "c0d57fbbaa7c75668418baa3dd527276d82af8abcb35c64915701c89d507c15e",
+    "artifacts/splits.csv": "f4e5aac5b3815826d3f12d07783b07a8db1df427e7e3874bc6d30a7aee3edc2c",
+    "artifacts/split_summary.json": "5b75dde70973efe1ce1bb22395fe196746d2416c6e81a723a8961d79b567f9dd",
+    "artifacts/feature_sets.json": "f7cb58aab45fba07d21c8617a7e91573bf3ba19b5ed7bb93bdc9c6ca5dd07600",
+    "docs/DATA_DICTIONARY.md": "b46bf4a288332d5eca86293954b32800eed2b1aefd13e093d565c96b1113f377"
+  }
+}

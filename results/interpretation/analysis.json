@@ -1,0 +1,256 @@
+{
+  "largest_difference_from_saved_scores": 0.0,
+  "decision_records": 3919,
+  "ranking": {
+    "F1_strict": {
+      "validation_1": {
+        "records": 1553,
+        "cohorts": 58,
+        "ap": 0.22308646885147504,
+        "auc_within_cohort": {
+          "auc": 0.5095401753970136,
+          "pairs": 8438,
+          "tied_pairs": 0.7564588765110216
+        },
+        "auc_between_cohorts": {
+          "auc": 0.5051934990286365,
+          "pairs": 348994,
+          "tied_pairs": 0.0020831303690034787
+        },
+        "true_cohort_rate_ap": 0.355151145946163,
+        "true_cohort_rate_auc": 0.7380676604221222,
+        "new_students": 1354,
+        "distinct_scores_per_cohort_new_students": 1.0344827586206897
+      },
+      "validation_2": {
+        "records": 1261,
+        "cohorts": 52,
+        "ap": 0.27055631685796894,
+        "auc_within_cohort": {
+          "auc": 0.48759510420112473,
+          "pairs": 6046,
+          "tied_pairs": 0.4971882236189216
+        },
+        "auc_between_cohorts": {
+          "auc": 0.5922275735863143,
+          "pairs": 219674,
+          "tied_pairs": 0.000946857616285951
+        },
+        "true_cohort_rate_ap": 0.44003187201441146,
+        "true_cohort_rate_auc": 0.8121212121212121,
+        "new_students": 1013,
+        "distinct_scores_per_cohort_new_students": 1.0384615384615385
+      },
+      "validation_3": {
+        "records": 1105,
+        "cohorts": 48,
+        "ap": 0.19104708280254157,
+        "auc_within_cohort": {
+          "auc": 0.5511772400261609,
+          "pairs": 3058,
+          "tied_pairs": 0.7315238718116416
+        },
+        "auc_between_cohorts": {
+          "auc": 0.6468551868995294,
+          "pairs": 102836,
+          "tied_pairs": 0.000777937687191256
+        },
+        "true_cohort_rate_ap": 0.20728916170630907,
+        "true_cohort_rate_auc": 0.7581921544185696,
+        "new_students": 908,
+        "distinct_scores_per_cohort_new_students": 1.0208333333333333
+      }
+    },
+    "F2_profile": {
+      "validation_1": {
+        "records": 1553,
+        "cohorts": 58,
+        "ap": 0.23614200981495378,
+        "auc_within_cohort": {
+          "auc": 0.5528561270443233,
+          "pairs": 8438,
+          "tied_pairs": 0.001422137947380896
+        },
+        "auc_between_cohorts": {
+          "auc": 0.5593548886227271,
+          "pairs": 348994,
+          "tied_pairs": 6.0172954262824006e-05
+        },
+        "true_cohort_rate_ap": 0.355151145946163,
+        "true_cohort_rate_auc": 0.7380676604221222,
+        "new_students": 1354,
+        "distinct_scores_per_cohort_new_students": 23.051724137931036
+      },
+      "validation_2": {
+        "records": 1261,
+        "cohorts": 52,
+        "ap": 0.2907530971700379,
+        "auc_within_cohort": {
+          "auc": 0.510999007608336,
+          "pairs": 6046,
+          "tied_pairs": 0.002811776381078399
+        },
+        "auc_between_cohorts": {
+          "auc": 0.5960241084516147,
+          "pairs": 219674,
+          "tied_pairs": 0.0
+        },
+        "true_cohort_rate_ap": 0.44003187201441146,
+        "true_cohort_rate_auc": 0.8121212121212121,
+        "new_students": 1013,
+        "distinct_scores_per_cohort_new_students": 19.192307692307693
+      },
+      "validation_3": {
+        "records": 1105,
+        "cohorts": 48,
+        "ap": 0.18552458902054988,
+        "auc_within_cohort": {
+          "auc": 0.578809679529104,
+          "pairs": 3058,
+          "tied_pairs": 0.0006540222367560497
+        },
+        "auc_between_cohorts": {
+          "auc": 0.6442296472052589,
+          "pairs": 102836,
+          "tied_pairs": 0.0
+        },
+        "true_cohort_rate_ap": 0.20728916170630907,
+        "true_cohort_rate_auc": 0.7581921544185696,
+        "new_students": 908,
+        "distinct_scores_per_cohort_new_students": 18.854166666666668
+      }
+    },
+    "F3_profile_degree": {
+      "validation_1": {
+        "records": 1553,
+        "cohorts": 58,
+        "ap": 0.5327928993743566,
+        "auc_within_cohort": {
+          "auc": 0.7694951410286798,
+          "pairs": 8438,
+          "tied_pairs": 0.001422137947380896
+        },
+        "auc_between_cohorts": {
+          "auc": 0.755243643157189,
+          "pairs": 348994,
+          "tied_pairs": 6.0172954262824006e-05
+        },
+        "true_cohort_rate_ap": 0.355151145946163,
+        "true_cohort_rate_auc": 0.7380676604221222,
+        "new_students": 1354,
+        "distinct_scores_per_cohort_new_students": 23.051724137931036
+      },
+      "validation_2": {
+        "records": 1261,
+        "cohorts": 52,
+        "ap": 0.524579177859324,
+        "auc_within_cohort": {
+          "auc": 0.8087165067813431,
+          "pairs": 6046,
+          "tied_pairs": 0.002811776381078399
+        },
+        "auc_between_cohorts": {
+          "auc": 0.7719302238771999,
+          "pairs": 219674,
+          "tied_pairs": 0.0
+        },
+        "true_cohort_rate_ap": 0.44003187201441146,
+        "true_cohort_rate_auc": 0.8121212121212121,
+        "new_students": 1013,
+        "distinct_scores_per_cohort_new_students": 19.192307692307693
+      },
+      "validation_3": {
+        "records": 1105,
+        "cohorts": 48,
+        "ap": 0.47077135085022725,
+        "auc_within_cohort": {
+          "auc": 0.8397645519947678,
+          "pairs": 3058,
+          "tied_pairs": 0.0006540222367560497
+        },
+        "auc_between_cohorts": {
+          "auc": 0.8563635302812245,
+          "pairs": 102836,
+          "tied_pairs": 0.0
+        },
+        "true_cohort_rate_ap": 0.20728916170630907,
+        "true_cohort_rate_auc": 0.7581921544185696,
+        "new_students": 908,
+        "distinct_scores_per_cohort_new_students": 18.875
+      }
+    }
+  },
+  "cohort_spread": {
+    "cohorts_with_10_or_more": 156,
+    "overall_rate": 0.15244683576735843,
+    "observed_sd": 0.1295106613711108,
+    "sd_expected_by_chance": 0.07186305993546334,
+    "rate_quartiles": [
+      0.030194256756756757,
+      0.10582306830907054,
+      0.19047619047619047
+    ],
+    "cohorts_below_5_percent": 47,
+    "cohorts_above_30_percent": 15
+  },
+  "completed_degree": {
+    "by_window": {
+      "validation_1": {
+        "f2_ap": 0.23614200981495378,
+        "f3_ap": 0.5327928993743566,
+        "rule_ap": 0.47092775356937144,
+        "rate_no_degree": 0.6143790849673203,
+        "rate_degree": 0.07457898957497995,
+        "share_no_degree": 0.19703799098518995
+      },
+      "validation_2": {
+        "f2_ap": 0.2907530971700379,
+        "f3_ap": 0.524579177859324,
+        "rule_ap": 0.39570877896791673,
+        "rate_no_degree": 0.5413223140495868,
+        "rate_degree": 0.08341511285574092,
+        "share_no_degree": 0.19191118160190326
+      },
+      "validation_3": {
+        "f2_ap": 0.18552458902054988,
+        "f3_ap": 0.47077135085022725,
+        "rule_ap": 0.296117127722398,
+        "rate_no_degree": 0.34854771784232363,
+        "rate_degree": 0.02546296296296296,
+        "share_no_degree": 0.21809954751131222
+      }
+    },
+    "no_degree": {
+      "records": 789,
+      "y1": 403,
+      "tp": 358,
+      "fp": 305,
+      "fn": 45,
+      "tn": 81,
+      "auc_f3": 0.6055683410689261,
+      "auc_f2": 0.6461705601769115,
+      "ap_f3": 0.6248205705749136
+    },
+    "degree": {
+      "records": 3130,
+      "y1": 200,
+      "tp": 15,
+      "fp": 47,
+      "fn": 185,
+      "tn": 2883,
+      "auc_f3": 0.479679180887372,
+      "auc_f2": 0.44720648464163826,
+      "ap_f3": 0.10937266072259187
+    },
+    "agreement_with_rule": 0.952028578719061,
+    "f3_flags_but_rule_does_not": 62,
+    "rule_flags_but_f3_does_not": 126,
+    "y1_in_rule_flags_but_f3_does_not": 45,
+    "whole_file": {
+      "graduate_without_degree": 178,
+      "student_with_degree": 703,
+      "graduates": 948,
+      "students": 956
+    }
+  }
+}

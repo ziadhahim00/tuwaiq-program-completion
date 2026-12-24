@@ -1,0 +1,58 @@
+table HistoricalProgress
+	lineageTag: 88d84af2-c37a-528c-8f4e-2ad8e85dd284
+
+	measure 'HistoricalProgress: Ridge' = SUM(HistoricalProgress[Ridge])
+		formatString: 0.000
+		lineageTag: b841da3a-b7b9-5152-baed-eb3581200119
+
+	measure 'HistoricalProgress: Random Forest' = SUM(HistoricalProgress[Random Forest])
+		formatString: 0.000
+		lineageTag: 1dc18202-a993-561d-a03c-214730af03cd
+
+	measure 'HistoricalProgress: CatBoost' = SUM(HistoricalProgress[CatBoost])
+		formatString: 0.000
+		lineageTag: ffa1fb5f-69a0-5926-b115-c9a7c5ddafc8
+
+	column Step
+		dataType: int64
+		lineageTag: 02110d36-c27a-5cf4-b2ca-e3c38076be0d
+		summarizeBy: none
+		sourceColumn: Step
+
+	column Ridge
+		dataType: double
+		formatString: 0.000
+		lineageTag: 615f7edd-5adb-5737-8585-a50aae6c19f5
+		summarizeBy: none
+		sourceColumn: Ridge
+
+	column 'Random Forest'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 71c00d1a-302b-5c13-a12a-cb6a12771820
+		summarizeBy: none
+		sourceColumn: Random Forest
+
+	column CatBoost
+		dataType: double
+		formatString: 0.000
+		lineageTag: 44969c50-46ee-54fc-8981-a2def1314dee
+		summarizeBy: none
+		sourceColumn: CatBoost
+
+	partition HistoricalProgress = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Step" = Int64.Type, #"Ridge" = number, #"Random Forest" = number, #"CatBoost" = number], {
+				        {1, 0.5983, 0.6203, 0.6441},
+				        {2, 0.6258, 0.6247, 0.6485},
+				        {3, 0.6331, 0.6413, 0.6529},
+				        {4, 0.6352, 0.647, 0.6583},
+				        {5, 0.6382, 0.6512, 0.657298},
+				        {6, 0.6408, 0.6542, null},
+				        {7, 0.640842, 0.65417, null}
+				    })
+				in
+				    Source
+

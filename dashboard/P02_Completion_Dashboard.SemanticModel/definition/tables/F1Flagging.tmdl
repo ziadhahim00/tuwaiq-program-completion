@@ -1,0 +1,52 @@
+table F1Flagging
+	lineageTag: cc4bf04d-7108-5294-8293-c98cde613a0d
+
+	measure 'F1Flagging: Flagged by F1 Strict' = SUM(F1Flagging[Flagged by F1 Strict])
+		formatString: 0.0%
+		lineageTag: f99baf7f-9c10-5d6d-bae7-3b3fc8afca4b
+
+	measure 'F1Flagging: Actual non-completion' = SUM(F1Flagging[Actual non-completion])
+		formatString: 0.0%
+		lineageTag: 67f36a33-fd4e-5b47-89b1-974cc6edf8a1
+
+	column Period
+		dataType: string
+		lineageTag: caac6197-7687-5302-920a-612e70e4a206
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: d72690ff-f4af-54ea-9ba8-ab5e42f34960
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'Flagged by F1 Strict'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ceba273a-f88b-5488-9fa0-24cb789b1dfb
+		summarizeBy: none
+		sourceColumn: Flagged by F1 Strict
+
+	column 'Actual non-completion'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c679ec96-b0fe-58a5-8e1a-ac0b28d842d4
+		summarizeBy: none
+		sourceColumn: Actual non-completion
+
+	partition F1Flagging = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Period" = text, #"Order" = Int64.Type, #"Flagged by F1 Strict" = number, #"Actual non-completion" = number], {
+				        {"Jan-Mar 2023", 1, 0.323245, 0.18094},
+				        {"Apr-Jun 2023", 2, 0.378271, 0.171293},
+				        {"Jul-Sep 2023", 3, 0.119457, 0.095928},
+				        {"Oct 2023 on (final)", 4, 0.096078, 0.153922}
+				    })
+				in
+				    Source
+

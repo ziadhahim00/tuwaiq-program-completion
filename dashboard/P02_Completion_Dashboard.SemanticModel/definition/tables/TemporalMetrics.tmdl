@@ -1,0 +1,173 @@
+table TemporalMetrics
+	lineageTag: b2d02bea-9a9c-532b-907f-ce84af6fc80e
+
+	measure 'TemporalMetrics: PR-AUC' = SUM(TemporalMetrics[PR-AUC])
+		formatString: 0.000
+		lineageTag: 6da2de37-d2e0-5568-a07f-b4e0f05ae04e
+
+	measure 'TemporalMetrics: F1' = SUM(TemporalMetrics[F1])
+		formatString: 0.000
+		lineageTag: cd2a7140-73a7-5d3a-af3d-0d893d2e651a
+
+	measure 'TemporalMetrics: Precision' = SUM(TemporalMetrics[Precision])
+		formatString: 0.000
+		lineageTag: b3c7d809-e1b3-5432-a409-6a7f82a67c4c
+
+	measure 'TemporalMetrics: Recall' = SUM(TemporalMetrics[Recall])
+		formatString: 0.000
+		lineageTag: 0523f911-0c3d-5e81-acc7-19e411a35e91
+
+	measure 'TemporalMetrics: ROC AUC' = SUM(TemporalMetrics[ROC AUC])
+		formatString: 0.000
+		lineageTag: f2997c44-89ff-5865-876d-8551dbd95eed
+
+	measure 'TemporalMetrics: Accuracy' = SUM(TemporalMetrics[Accuracy])
+		formatString: 0.000
+		lineageTag: a3d5c3f1-cd43-579a-a2d8-cd138f57abaf
+
+	measure 'TemporalMetrics: Share flagged' = SUM(TemporalMetrics[Share flagged])
+		formatString: 0.0%
+		lineageTag: 7d8f776c-5044-535b-aac6-ec7b27ac77d7
+
+	measure 'Temporal TP' = VAR chosen = SELECTEDVALUE(TemporalMetrics[System], "F1 Strict") RETURN CALCULATE(SUM(TemporalMetrics[TP]), TemporalMetrics[System] = chosen)
+		formatString: #,0
+		lineageTag: 9efcdeee-8301-5b59-8471-47059bbec265
+
+	measure 'Temporal FP' = VAR chosen = SELECTEDVALUE(TemporalMetrics[System], "F1 Strict") RETURN CALCULATE(SUM(TemporalMetrics[FP]), TemporalMetrics[System] = chosen)
+		formatString: #,0
+		lineageTag: f30ed0c2-3b31-5f10-98ae-84558c323094
+
+	measure 'Temporal FN' = VAR chosen = SELECTEDVALUE(TemporalMetrics[System], "F1 Strict") RETURN CALCULATE(SUM(TemporalMetrics[FN]), TemporalMetrics[System] = chosen)
+		formatString: #,0
+		lineageTag: b3fd61d1-4b55-50a5-b932-0809f1ad81b2
+
+	measure 'Temporal TN' = VAR chosen = SELECTEDVALUE(TemporalMetrics[System], "F1 Strict") RETURN CALCULATE(SUM(TemporalMetrics[TN]), TemporalMetrics[System] = chosen)
+		formatString: #,0
+		lineageTag: 02133535-cefb-58c0-85c8-efbb416831d7
+
+	column System
+		dataType: string
+		lineageTag: 1b18a53c-2cb2-5ca8-9235-e2051c19c5a1
+		summarizeBy: none
+		sourceColumn: System
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 71264fef-13ac-55b1-a91a-a37da00cba61
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'PR-AUC'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c1c886bc-f09e-56b9-8665-fe21b3914d39
+		summarizeBy: none
+		sourceColumn: PR-AUC
+
+	column F1
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0d3fd81e-cc3a-50db-b3d7-e7c1f94a6749
+		summarizeBy: none
+		sourceColumn: F1
+
+	column Precision
+		dataType: double
+		formatString: 0.000
+		lineageTag: 88e72b3d-c188-520c-b180-a0a1ac9322f2
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1a5ccae0-6bc2-5760-bd88-4e296ad58801
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column 'ROC AUC'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 4e7b1e33-f23c-53e8-a49a-f2e6119371de
+		summarizeBy: none
+		sourceColumn: ROC AUC
+
+	column Accuracy
+		dataType: double
+		formatString: 0.000
+		lineageTag: 55a3a568-2248-5ee4-9253-04b30b1a90fd
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column 'PR-AUC (95% CI)'
+		dataType: string
+		lineageTag: 15dcfa0b-7c7a-578a-960f-3bc6652fcc0b
+		summarizeBy: none
+		sourceColumn: PR-AUC (95% CI)
+		sortByColumn: Order
+
+	column 'F1 (95% CI)'
+		dataType: string
+		lineageTag: 83bb963a-4793-56f2-81ca-2926dbb530eb
+		summarizeBy: none
+		sourceColumn: F1 (95% CI)
+		sortByColumn: Order
+
+	column 'ROC AUC (95% CI)'
+		dataType: string
+		lineageTag: 29f5ca22-8018-5121-9c54-f2b4a49bd9e5
+		summarizeBy: none
+		sourceColumn: ROC AUC (95% CI)
+		sortByColumn: Order
+
+	column 'Share flagged'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5f6fa54c-b9e9-57b5-8b29-e0cf861df36a
+		summarizeBy: none
+		sourceColumn: Share flagged
+
+	column TP
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2eb7337e-3dec-5661-8275-5daa70285703
+		summarizeBy: none
+		sourceColumn: TP
+
+	column FP
+		dataType: int64
+		formatString: #,0
+		lineageTag: a0eb14bb-1f86-5448-968c-ffd1afdd9afa
+		summarizeBy: none
+		sourceColumn: FP
+
+	column FN
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e2822f0-7a5f-5943-9a19-a0884a94aa8a
+		summarizeBy: none
+		sourceColumn: FN
+
+	column TN
+		dataType: int64
+		formatString: #,0
+		lineageTag: e06b364c-3e0a-592a-911d-585649f51186
+		summarizeBy: none
+		sourceColumn: TN
+
+	partition TemporalMetrics = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"System" = text, #"Order" = Int64.Type, #"PR-AUC" = number, #"F1" = number, #"Precision" = number, #"Recall" = number, #"ROC AUC" = number, #"Accuracy" = number, #"PR-AUC (95% CI)" = text, #"F1 (95% CI)" = text, #"ROC AUC (95% CI)" = text, #"Share flagged" = number, #"TP" = Int64.Type, #"FP" = Int64.Type, #"FN" = Int64.Type, #"TN" = Int64.Type], {
+				        {"F1 Strict", 1, 0.252439, 0.211765, 0.27551, 0.171975, 0.568362, 0.802941, "0.252  [0.151, 0.360]", "0.212  [0.082, 0.352]", "0.568  [0.446, 0.662]", 0.096078, 27, 71, 130, 792},
+				        {"F2 Profile", 2, 0.272928, 0.301242, 0.199179, 0.617834, 0.607099, 0.558824, "0.273  [0.165, 0.390]", "0.301  [0.205, 0.384]", "0.607  [0.530, 0.678]", 0.477451, 97, 390, 60, 473},
+				        {"F3 Profile + Degree", 3, 0.553404, 0.590674, 0.497817, 0.726115, 0.847204, 0.845098, "0.553  [0.414, 0.663]", "0.591  [0.458, 0.697]", "0.847  [0.798, 0.899]", 0.22451, 114, 115, 43, 748},
+				        {"Degree rule", 4, 0.38674, 0.57277, 0.453532, 0.77707, 0.803367, 0.821569, "0.387  [0.272, 0.520]", "0.573  [0.448, 0.685]", "0.803  [0.757, 0.844]", 0.263725, 122, 147, 35, 716},
+				        {"Dummy (flag everyone)", 5, 0.153922, 0.26678, 0.153922, 1.0, 0.5, 0.153922, "0.154  [0.104, 0.214]", "0.267  [0.189, 0.352]", "0.500  [0.500, 0.500]", 1.0, 157, 863, 0, 0}
+				    })
+				in
+				    Source
+

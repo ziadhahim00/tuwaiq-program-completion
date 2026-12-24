@@ -1,0 +1,65 @@
+table Coefficients
+	lineageTag: 69e6383d-1f0a-58bd-82a3-a7bceedd6bcd
+
+	column Model
+		dataType: string
+		lineageTag: 07b6c3e4-efa3-55a9-9b2d-1381488dcece
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: a3114664-5f47-5253-952b-22e9a7d60333
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Term
+		dataType: string
+		lineageTag: 6b551ff5-18ff-5493-8b0a-e4988c2478cb
+		summarizeBy: none
+		sourceColumn: Term
+
+	column Coefficient
+		dataType: double
+		formatString: +0.00;-0.00
+		lineageTag: 2abc94d7-2f2a-58fa-a021-d08cd44c996d
+		summarizeBy: none
+		sourceColumn: Coefficient
+
+	column 'Odds ratio'
+		dataType: double
+		formatString: 0.00
+		lineageTag: f4d17be3-b03b-520a-9f38-c4ecfd8e56f7
+		summarizeBy: none
+		sourceColumn: Odds ratio
+
+	column Direction
+		dataType: string
+		lineageTag: 15f7fffa-0ce7-550e-a8f2-008874861862
+		summarizeBy: none
+		sourceColumn: Direction
+
+	partition Coefficients = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Model" = text, #"Order" = Int64.Type, #"Term" = text, #"Coefficient" = number, #"Odds ratio" = number, #"Direction" = text], {
+				        {"F1 Strict", 1, "Main category = ABIR", -0.53018, 0.588499, "Lower risk"},
+				        {"F1 Strict", 2, "Delivery method = in person", -0.521305, 0.593745, "Lower risk"},
+				        {"F1 Strict", 3, "Skill level = missing", -0.42881, 0.651284, "Lower risk"},
+				        {"F1 Strict", 4, "Prior non-completion rate (+1 SD)", 0.426017, 1.531147, "Higher risk"},
+				        {"F1 Strict", 5, "Program length (+1 SD)", -0.314722, 0.729992, "Lower risk"},
+				        {"F1 Strict", 6, "Technology type = traditional", -0.240205, 0.786466, "Lower risk"},
+				        {"F1 Strict", 7, "Start month (sin) (+1 SD)", 0.22623, 1.253865, "Higher risk"},
+				        {"F3 Profile + Degree", 8, "Completed degree = yes", -1.492143, 0.22489, "Lower risk"},
+				        {"F3 Profile + Degree", 9, "Completed degree = no", 1.487627, 4.426579, "Higher risk"},
+				        {"F3 Profile + Degree", 10, "Main category = TOSL", 0.512652, 1.669713, "Higher risk"},
+				        {"F3 Profile + Degree", 11, "Sub-category = CRDP", 0.419471, 1.521156, "Higher risk"},
+				        {"F3 Profile + Degree", 12, "Skill level = missing", -0.394742, 0.673854, "Lower risk"},
+				        {"F3 Profile + Degree", 13, "Main category = ABIR", -0.316881, 0.728417, "Lower risk"},
+				        {"F3 Profile + Degree", 14, "Sub-category = INFA", -0.285237, 0.751836, "Lower risk"}
+				    })
+				in
+				    Source
+

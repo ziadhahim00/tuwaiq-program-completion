@@ -1,0 +1,61 @@
+table DegreeRecall
+	lineageTag: ba2a9c69-6a90-51b7-903b-8d0924758d05
+
+	measure 'DegreeRecall: F1 Strict' = SUM(DegreeRecall[F1 Strict])
+		formatString: 0%
+		lineageTag: fc1cb5ac-4146-52d1-aef8-0446ddcc8444
+
+	measure 'DegreeRecall: F2 Profile' = SUM(DegreeRecall[F2 Profile])
+		formatString: 0%
+		lineageTag: 158aee76-9401-5e1b-b631-6610497c077b
+
+	measure 'DegreeRecall: F3 Profile + Degree' = SUM(DegreeRecall[F3 Profile + Degree])
+		formatString: 0%
+		lineageTag: 3b020934-f3fe-55c3-a8fb-e82db6bd5e93
+
+	column Label
+		dataType: string
+		lineageTag: e0aee85f-926d-5933-a751-9f4b402366cd
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 637e3d54-21b2-5dd4-b42b-87602e9344a3
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'F1 Strict'
+		dataType: double
+		formatString: 0%
+		lineageTag: c19a8019-5172-520f-9a91-b4ae38a33436
+		summarizeBy: none
+		sourceColumn: F1 Strict
+
+	column 'F2 Profile'
+		dataType: double
+		formatString: 0%
+		lineageTag: 47f82bd8-9840-5fa6-b872-b8d376bb673d
+		summarizeBy: none
+		sourceColumn: F2 Profile
+
+	column 'F3 Profile + Degree'
+		dataType: double
+		formatString: 0%
+		lineageTag: 1cdb4050-61c9-5c0a-81c8-98057d047600
+		summarizeBy: none
+		sourceColumn: F3 Profile + Degree
+
+	partition DegreeRecall = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"F1 Strict" = number, #"F2 Profile" = number, #"F3 Profile + Degree" = number], {
+				        {"No degree", 1, 0.471464, 0.794045, 0.888337},
+				        {"Degree completed", 2, 0.25, 0.49, 0.075}
+				    })
+				in
+				    Source
+

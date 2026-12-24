@@ -1,0 +1,44 @@
+table HistoricalImportance
+	lineageTag: 78eb4754-131e-5077-adef-4f39f80f9fbf
+
+	measure 'HistoricalImportance: AUC drop' = SUM(HistoricalImportance[AUC drop])
+		formatString: 0.000
+		lineageTag: 79542ff3-c050-5a43-b4bb-6f285c079fbb
+
+	column Label
+		dataType: string
+		lineageTag: 49c6beaf-a44f-545d-904f-107fa2390837
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: db8a4267-7d43-58b7-9d38-da5f986ad79d
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'AUC drop'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 2f0791a0-be1b-5441-b345-aabbb16121da
+		summarizeBy: none
+		sourceColumn: AUC drop
+
+	partition HistoricalImportance = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"AUC drop" = number], {
+				        {"Degree completed (yes/no)", 1, 0.22868},
+				        {"Program (identity)", 2, 0.04136},
+				        {"Program start date", 3, 0.0108},
+				        {"Program length (days)", 4, 0.00457},
+				        {"Employment status", 5, 0.00389},
+				        {"Delivery method", 6, 0.00327},
+				        {"Program category", 7, 0.00289}
+				    })
+				in
+				    Source
+

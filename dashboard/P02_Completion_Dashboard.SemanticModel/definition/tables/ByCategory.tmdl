@@ -1,0 +1,60 @@
+table ByCategory
+	lineageTag: 7221ca51-02b7-57f9-99cc-b60a2dcb2836
+
+	measure 'ByCategory records' = SUM(ByCategory[Records])
+		formatString: #,0
+		lineageTag: b18042b7-8957-54e1-94a6-2719dcf85a00
+
+	measure 'ByCategory non-completions' = SUM(ByCategory[Did not complete])
+		formatString: #,0
+		lineageTag: 888641e7-6b52-5b8c-8707-61a021b4ef22
+
+	measure 'ByCategory rate' = DIVIDE(SUM(ByCategory[Did not complete]), SUM(ByCategory[Records]))
+		formatString: 0.0%
+		lineageTag: f132d07b-6671-5e8e-91a2-8f7cfd0a7db2
+
+	column Label
+		dataType: string
+		lineageTag: 820fd599-2d5c-5306-8bee-90037d6ee454
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 7aa5f1fe-6856-5081-a943-9f1e3564de57
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b3ea903-b5f4-5bfe-a454-36a530f9b3e0
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Did not complete'
+		dataType: int64
+		formatString: #,0
+		lineageTag: ea1fe8ed-5f36-56a9-8abf-0a33c60fcf05
+		summarizeBy: none
+		sourceColumn: Did not complete
+
+	partition ByCategory = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Records" = Int64.Type, #"Did not complete" = Int64.Type], {
+				        {"CAUF", 1, 2355, 393},
+				        {"PCRF", 2, 1657, 327},
+				        {"APMR", 3, 1294, 174},
+				        {"TOSL", 4, 487, 54},
+				        {"GRST", 5, 208, 26},
+				        {"ABIR", 6, 203, 15},
+				        {"INFA", 7, 179, 33},
+				        {"Other (small groups)", 8, 117, 17}
+				    })
+				in
+				    Source
+

@@ -1,0 +1,238 @@
+feature_set,group,feature,term,kind,coefficient,odds_ratio,training_records,validation_folds_with_term,validation_folds_same_sign
+F1_strict,Program,program_days,program_days,numeric,-0.3147215012923084,0.7299921478318269,5334,3,3
+F1_strict,Start month,start_month_sin,start_month_sin,numeric,0.22623045774383846,1.2538645947894806,5334,3,3
+F1_strict,Start month,start_month_cos,start_month_cos,numeric,0.061987032169705844,1.063948547534368,5334,3,1
+F1_strict,Prior history,prior_started_count,prior_started_count,numeric,0.0707144868610719,1.0732747480764655,5334,3,3
+F1_strict,Prior history,prior_ongoing_count,prior_ongoing_count,numeric,0.043909703036773384,1.0448880004151972,5334,3,1
+F1_strict,Prior history,prior_same_category_count,prior_same_category_count,numeric,-0.03817934726518917,0.9625402964402063,5334,3,3
+F1_strict,Prior history,prior_same_program_count,prior_same_program_count,numeric,-0.0022546082206264207,0.9977479314994381,5334,3,2
+F1_strict,Prior history,days_since_last_start,days_since_last_start,numeric,0.08042216302768697,1.083744487969477,5334,3,3
+F1_strict,Prior history,prior_finished_count,prior_finished_count,numeric,0.06274230363356684,1.0647524210444852,5334,3,3
+F1_strict,Prior history,days_since_last_end,days_since_last_end,numeric,-0.17973719687554843,0.8354897518792891,5334,3,3
+F1_strict,Prior history,prior_noncompletion_count,prior_noncompletion_count,numeric,-0.10526603276330883,0.90008503862235,5334,3,2
+F1_strict,Prior history,prior_noncompletion_rate,prior_noncompletion_rate,numeric,0.4260172829174775,1.5311472375959256,5334,3,3
+F1_strict,Prior history,days_since_last_start,missingindicator_days_since_last_start,numeric,-0.21930274200749547,0.8030785557336048,5334,3,2
+F1_strict,Prior history,days_since_last_end,missingindicator_days_since_last_end,numeric,0.1960286656970445,1.2165617784258593,5334,3,3
+F1_strict,Prior history,prior_noncompletion_rate,missingindicator_prior_noncompletion_rate,numeric,0.1960286656970445,1.2165617784258593,5334,3,3
+F1_strict,Program,program_main_category,program_main_category_ABIR,category,-0.530179734736949,0.5884991864257105,184,3,3
+F1_strict,Program,program_main_category,program_main_category_APMR,category,0.17228887902095064,1.1880209779848458,1118,3,3
+F1_strict,Program,program_main_category,program_main_category_CAUF,category,0.19765427361631704,1.2185410392022826,2043,3,3
+F1_strict,Program,program_main_category,program_main_category_DTFH,category,-0.6803122615290926,0.5064588200657366,33,3,3
+F1_strict,Program,program_main_category,program_main_category_GRST,category,0.042527673844672424,1.0434449321071004,191,3,2
+F1_strict,Program,program_main_category,program_main_category_INFA,category,0.7001412831892561,2.0140372369745054,162,2,2
+F1_strict,Program,program_main_category,program_main_category_PCRF,category,0.16825089591381737,1.1832334418450374,1195,3,2
+F1_strict,Program,program_main_category,program_main_category_TOSL,category,0.46208584114131085,1.5873815600221008,378,3,2
+F1_strict,Program,program_main_category,program_main_category_infrequent_sklearn,category,-1.216303852372228,0.2963234003365783,30,3,3
+F1_strict,Program,program_sub_category,program_sub_category_ASCW,category,0.5771914678955112,1.7810293218915754,36,1,1
+F1_strict,Program,program_sub_category,program_sub_category_CRDP,category,0.5928529959797771,1.8091425359411126,232,3,2
+F1_strict,Program,program_sub_category,program_sub_category_ERST,category,-0.04356370786927285,0.9573715600458943,107,2,1
+F1_strict,Program,program_sub_category,program_sub_category_INFA,category,-0.44401503470862397,0.6414557766541242,475,3,2
+F1_strict,Program,program_sub_category,program_sub_category_KLTM,category,-1.576313935247551,0.2067357367745317,92,1,1
+F1_strict,Program,program_sub_category,program_sub_category_PCRF,category,0.16825089591381737,1.1832334418450374,1195,3,2
+F1_strict,Program,program_sub_category,program_sub_category_QTDY,category,0.16625198980090805,1.180870631589808,49,3,1
+F1_strict,Program,program_sub_category,program_sub_category_SRTA,category,-0.16417189862892703,0.8485961368294122,579,3,3
+F1_strict,Program,program_sub_category,program_sub_category_SWPS,category,0.1126548731852888,1.1192455846193374,1513,3,1
+F1_strict,Program,program_sub_category,program_sub_category_TOSL,category,-0.1644189780422701,0.8483864920942747,240,3,1
+F1_strict,Program,program_sub_category,program_sub_category___missing__,category,0.09143432980939814,1.0957448165587949,816,3,0
+F1_strict,Program,program_technology_type,program_technology_type___missing__,category,-0.2303515615397762,0.794254324141276,2464,3,2
+F1_strict,Program,program_technology_type,program_technology_type_تقليدية,category,-0.24020537985918342,0.7864663201364124,2170,3,3
+F1_strict,Program,program_technology_type,program_technology_type_داعمة,category,-0.04144786291519515,0.9593993543230371,311,3,1
+F1_strict,Program,program_technology_type,program_technology_type_ناشئة,category,-0.1718421975977864,0.8421120499885046,389,3,3
+F1_strict,Program,program_skill_level,program_skill_level___missing__,category,-0.4288100522987849,0.6512836272604149,1317,3,3
+F1_strict,Program,program_skill_level,program_skill_level_مبتدئ,category,-0.07925193447952596,0.9238071562500587,1810,3,1
+F1_strict,Program,program_skill_level,program_skill_level_متقدم,category,-0.053809667880504605,0.9476124504247828,509,2,1
+F1_strict,Program,program_skill_level,program_skill_level_متوسط,category,-0.1219753472531319,0.8851701901102766,1698,3,2
+F1_strict,Program,program_presentation_method,program_presentation_method_حضوري,category,-0.5213051447558141,0.5937451187285637,4067,3,3
+F1_strict,Program,program_presentation_method,program_presentation_method_عن بعد,category,-0.16254185715611955,0.8499805117138183,1267,3,1
+F2_profile,Program,program_days,program_days,numeric,-0.22931918649539,0.7950747158875336,5334,3,3
+F2_profile,Start month,start_month_sin,start_month_sin,numeric,0.24139126762957402,1.2730190290153527,5334,3,3
+F2_profile,Start month,start_month_cos,start_month_cos,numeric,0.04177574585338525,1.0426606315610027,5334,3,1
+F2_profile,Prior history,prior_started_count,prior_started_count,numeric,0.06694265854454949,1.069234164973486,5334,3,3
+F2_profile,Prior history,prior_ongoing_count,prior_ongoing_count,numeric,0.06674206718763442,1.0690197073513656,5334,3,2
+F2_profile,Prior history,prior_same_category_count,prior_same_category_count,numeric,-0.05161342413694296,0.9496959254123348,5334,3,3
+F2_profile,Prior history,prior_same_program_count,prior_same_program_count,numeric,-0.00741117014397954,0.9926162248593523,5334,3,2
+F2_profile,Prior history,days_since_last_start,days_since_last_start,numeric,0.06291809975836439,1.06493961684764,5334,3,3
+F2_profile,Prior history,prior_finished_count,prior_finished_count,numeric,0.05321198295004706,1.0546531899191514,5334,3,3
+F2_profile,Prior history,days_since_last_end,days_since_last_end,numeric,-0.17939491877125235,0.8357757706739142,5334,3,3
+F2_profile,Prior history,prior_noncompletion_count,prior_noncompletion_count,numeric,-0.094641879512674,0.9096986578673143,5334,3,2
+F2_profile,Prior history,prior_noncompletion_rate,prior_noncompletion_rate,numeric,0.37484839917327284,1.4547708534359156,5334,3,3
+F2_profile,Student profile,age,age,numeric,0.037420118783690295,1.0381290667570426,5334,3,3
+F2_profile,Student profile,degree_score_ratio,degree_score_ratio,numeric,-0.013630714168300919,0.9864617633609686,5334,3,2
+F2_profile,Prior history,days_since_last_start,missingindicator_days_since_last_start,numeric,-0.16494794502213786,0.847937842324709,5334,3,2
+F2_profile,Prior history,days_since_last_end,missingindicator_days_since_last_end,numeric,0.14308061728250726,1.1538228159765984,5334,3,3
+F2_profile,Prior history,prior_noncompletion_rate,missingindicator_prior_noncompletion_rate,numeric,0.14308061728250726,1.1538228159765984,5334,3,3
+F2_profile,Student profile,age,missingindicator_age,numeric,-0.033174240143649156,0.9673699902176254,5334,3,3
+F2_profile,Student profile,degree_score_ratio,missingindicator_degree_score_ratio,numeric,0.07835202396600555,1.0815033067508193,5334,3,3
+F2_profile,Program,program_main_category,program_main_category_ABIR,category,-0.37697628849503756,0.6859323381912348,184,3,3
+F2_profile,Program,program_main_category,program_main_category_APMR,category,0.0840969953117068,1.0877343938288233,1118,3,3
+F2_profile,Program,program_main_category,program_main_category_CAUF,category,0.11928418456830814,1.1266900607249524,2043,3,3
+F2_profile,Program,program_main_category,program_main_category_DTFH,category,-0.14773214991300185,0.8626621481309612,33,3,3
+F2_profile,Program,program_main_category,program_main_category_GRST,category,-0.1291050920690364,0.8788815972065898,191,3,3
+F2_profile,Program,program_main_category,program_main_category_INFA,category,0.3025247804000965,1.3532712106077132,162,2,2
+F2_profile,Program,program_main_category,program_main_category_PCRF,category,0.1488862995996579,1.160541027727725,1195,3,2
+F2_profile,Program,program_main_category,program_main_category_TOSL,category,0.295636944292579,1.3439821278643693,378,3,3
+F2_profile,Program,program_main_category,program_main_category_infrequent_sklearn,category,-0.29983671099951104,0.740939198025383,30,3,3
+F2_profile,Program,program_sub_category,program_sub_category_ASCW,category,0.21894781102683508,1.2447663119166743,36,1,1
+F2_profile,Program,program_sub_category,program_sub_category_CRDP,category,0.3452134006768111,1.4122912714253575,232,3,3
+F2_profile,Program,program_sub_category,program_sub_category_ERST,category,-0.07084194725247815,0.9316091238737393,107,2,1
+F2_profile,Program,program_sub_category,program_sub_category_INFA,category,-0.23228139775428666,0.7927230214399692,475,3,3
+F2_profile,Program,program_sub_category,program_sub_category_KLTM,category,-0.5172550306979715,0.5961547304881097,92,1,1
+F2_profile,Program,program_sub_category,program_sub_category_PCRF,category,0.1488862995996579,1.160541027727725,1195,3,2
+F2_profile,Program,program_sub_category,program_sub_category_QTDY,category,0.08408945797817072,1.0877261952427961,49,3,2
+F2_profile,Program,program_sub_category,program_sub_category_SRTA,category,-0.07603950748573186,0.9267795911046226,579,3,2
+F2_profile,Program,program_sub_category,program_sub_category_SWPS,category,0.056979742511274266,1.058634364904573,1513,3,0
+F2_profile,Program,program_sub_category,program_sub_category_TOSL,category,-0.03354956160713614,0.9670069836235078,240,3,1
+F2_profile,Program,program_sub_category,program_sub_category___missing__,category,0.07262969570061532,1.0753322630177238,816,3,0
+F2_profile,Program,program_technology_type,program_technology_type___missing__,category,-0.020747175330078433,0.9794665665795871,2464,3,1
+F2_profile,Program,program_technology_type,program_technology_type_تقليدية,category,-0.02205259478379052,0.9781887860705382,2170,3,1
+F2_profile,Program,program_technology_type,program_technology_type_داعمة,category,0.10132283936004835,1.1066338490636725,311,3,3
+F2_profile,Program,program_technology_type,program_technology_type_ناشئة,category,-0.061744106550420216,0.9401234274402666,389,3,3
+F2_profile,Program,program_skill_level,program_skill_level___missing__,category,-0.2391744432728175,0.7872775351235417,1317,3,3
+F2_profile,Program,program_skill_level,program_skill_level_مبتدئ,category,0.09592657087553005,1.1006782391871412,1810,3,3
+F2_profile,Program,program_skill_level,program_skill_level_متقدم,category,0.10358914279738628,1.1091446612161309,509,2,2
+F2_profile,Program,program_skill_level,program_skill_level_متوسط,category,0.03643769229566164,1.0371096820811108,1698,3,1
+F2_profile,Program,program_presentation_method,program_presentation_method_حضوري,category,-0.20060854542932016,0.8182326697888781,4067,3,3
+F2_profile,Program,program_presentation_method,program_presentation_method_عن بعد,category,0.19738750812508077,1.218216017857535,1267,3,3
+F2_profile,Student profile,education_level,education_level_البكالوريوس,category,-0.13976635010547794,0.869561384590778,4377,3,3
+F2_profile,Student profile,education_level,education_level_الدبلوم,category,0.03814116017609065,1.0388778707117095,271,3,3
+F2_profile,Student profile,education_level,education_level_الماجستير,category,-0.2113728176478219,0.8094722250878643,385,3,3
+F2_profile,Student profile,education_level,education_level_ثانوي,category,0.3514711139012742,1.4211566949001535,255,3,3
+F2_profile,Student profile,education_specialty,education_specialty___missing__,category,-0.14592858222609503,0.864219421607977,304,3,3
+F2_profile,Student profile,education_specialty,education_specialty_إدارة الأعمال,category,-0.004872734127787466,0.9951391183819617,49,2,0
+F2_profile,Student profile,education_specialty,education_specialty_الأمن السيبراني,category,-0.19097732507592272,0.8261513208572885,75,2,2
+F2_profile,Student profile,education_specialty,education_specialty_الحاسب الآلي,category,-0.10560702114252225,0.8997781724057562,32,2,2
+F2_profile,Student profile,education_specialty,education_specialty_الرياضيات,category,-0.22170525270591163,0.8011514667646575,35,2,2
+F2_profile,Student profile,education_specialty,education_specialty_الهندسة الكهربائية,category,-0.06674807726406749,0.9354308279491325,50,2,2
+F2_profile,Student profile,education_specialty,education_specialty_تصميم المنتجات,category,0.5801708342073015,1.786343573273249,63,3,3
+F2_profile,Student profile,education_specialty,education_specialty_تقنية المعلومات,category,-0.05046557010573104,0.9507866635930936,776,3,1
+F2_profile,Student profile,education_specialty,education_specialty_شبكات الحاسب الآلي,category,0.018003333486264345,1.0181663704277475,122,2,0
+F2_profile,Student profile,education_specialty,education_specialty_علوم الحاسب,category,-0.1653547673981154,0.8475929523962401,1546,3,2
+F2_profile,Student profile,education_specialty,education_specialty_نظم المعلومات,category,0.11398590555103233,1.1207363286118435,547,3,3
+F2_profile,Student profile,education_specialty,education_specialty_نظم المعلومات الإدارية,category,0.07220393371929587,1.074874524873509,167,3,3
+F2_profile,Student profile,education_specialty,education_specialty_نظم المعلومات الحاسوبية,category,0.20761382807174975,1.230737801377925,136,3,1
+F2_profile,Student profile,education_specialty,education_specialty_هندسة البرمجيات,category,-0.33018873065102783,0.7187880632906359,184,3,3
+F2_profile,Student profile,education_specialty,education_specialty_هندسة الحاسب,category,-0.13443199800720584,0.8742123250355481,134,3,1
+F2_profile,Student profile,education_specialty,education_specialty_infrequent_sklearn,category,0.3710177007383625,1.4492087252240935,931,3,3
+F2_profile,Student profile,college,college___missing__,category,0.024807112299252032,1.025117368920828,3559,3,3
+F2_profile,Student profile,college,college_الأعمال والإدارة والقانون,category,-0.17509132819627524,0.8393803581744315,82,2,2
+F2_profile,Student profile,college,college_العلوم الطبيعية والرياضيات والإحصاء,category,-0.19979930361925619,0.8188950858668747,46,2,2
+F2_profile,Student profile,college,college_الفنون والعلوم الإنسانية,category,-0.0017304518055076467,0.9982710445629623,30,1,0
+F2_profile,Student profile,college,college_الهندسة والتصنيع والبناء,category,0.2548676972184948,1.2902909005046614,34,1,1
+F2_profile,Student profile,college,college_تكنولوجيا الاتصالات والمعلومات,category,-0.01820071858667439,0.9819639141673032,1549,3,1
+F2_profile,Student profile,college,college_infrequent_sklearn,category,0.11192595538572876,1.1184300438578276,34,3,2
+F2_profile,Student profile,degree_score_system,degree_score_system_100,category,0.05589811237621471,1.0574899331110152,313,3,3
+F2_profile,Student profile,degree_score_system,degree_score_system_4,category,0.15709445577938957,1.17010613196796,1113,3,2
+F2_profile,Student profile,degree_score_system,degree_score_system_5,category,0.09369426289152136,1.0982239267757685,3837,3,3
+F2_profile,Student profile,degree_score_system,degree_score_system___missing__,category,-0.3099078683513656,0.7335145330144849,71,3,3
+F2_profile,Student profile,employment_status,employment_status___missing__,category,-0.3744698843583977,0.6876537181769397,390,3,3
+F2_profile,Student profile,employment_status,employment_status_خريج,category,-0.10236875009991851,0.9026966208193842,859,3,2
+F2_profile,Student profile,employment_status,employment_status_طالب,category,0.2818141668139947,1.325532369194104,861,3,3
+F2_profile,Student profile,employment_status,employment_status_عمل حر,category,0.06028008995575958,1.0621339979513365,61,2,0
+F2_profile,Student profile,employment_status,employment_status_غير موظف,category,0.0807712100575271,1.0841228317901606,835,3,2
+F2_profile,Student profile,employment_status,employment_status_موظف,category,0.04749661565096776,1.0486426521425347,2264,3,3
+F2_profile,Student profile,employment_status,employment_status_موظف - طالب,category,0.0032555146758278092,1.0032608196189414,64,2,0
+F2_profile,Student profile,job_type,job_type___missing__,category,0.0826604989815162,1.086172989108441,4023,3,3
+F2_profile,Student profile,job_type,job_type_تدريب,category,0.005789300366509167,1.0058060907517659,320,3,2
+F2_profile,Student profile,job_type,job_type_تطوع,category,-0.0007240213542301115,0.9992762406859859,33,1,0
+F2_profile,Student profile,job_type,job_type_دوام جزئي,category,0.04558563162218512,1.0466406263113441,37,2,0
+F2_profile,Student profile,job_type,job_type_دوام كامل,category,-0.13653244692021968,0.8723780138205803,921,3,3
+F2_profile,Student profile,still_working,still_working_No,category,-0.09488958999419948,0.9094733438822009,479,3,2
+F2_profile,Student profile,still_working,still_working_Yes,category,0.009008053708443754,1.009048748325568,832,3,0
+F2_profile,Student profile,still_working,still_working___missing__,category,0.0826604989815184,1.0861729891084433,4023,3,3
+F3_profile_degree,Program,program_days,program_days,numeric,-0.2391922529852499,0.7872635140618927,5334,3,3
+F3_profile_degree,Start month,start_month_sin,start_month_sin,numeric,0.2803788316412585,1.3236311507312704,5334,3,3
+F3_profile_degree,Start month,start_month_cos,start_month_cos,numeric,0.07163320164338557,1.0742612345334668,5334,3,0
+F3_profile_degree,Prior history,prior_started_count,prior_started_count,numeric,0.11313177555372729,1.1197794827880385,5334,3,3
+F3_profile_degree,Prior history,prior_ongoing_count,prior_ongoing_count,numeric,0.10457743222549323,1.1102413589971998,5334,3,2
+F3_profile_degree,Prior history,prior_same_category_count,prior_same_category_count,numeric,-0.044726264049045596,0.9562592085332688,5334,3,3
+F3_profile_degree,Prior history,prior_same_program_count,prior_same_program_count,numeric,-0.0036571585006072646,0.9963495207586911,5334,3,2
+F3_profile_degree,Prior history,days_since_last_start,days_since_last_start,numeric,0.0646220190862564,1.0667557348637184,5334,3,3
+F3_profile_degree,Prior history,prior_finished_count,prior_finished_count,numeric,0.09194517827731209,1.096304719120065,5334,3,3
+F3_profile_degree,Prior history,days_since_last_end,days_since_last_end,numeric,-0.17796246008369676,0.8369738428270325,5334,3,3
+F3_profile_degree,Prior history,prior_noncompletion_count,prior_noncompletion_count,numeric,0.002536170872311347,1.0025393896742267,5334,3,2
+F3_profile_degree,Prior history,prior_noncompletion_rate,prior_noncompletion_rate,numeric,0.17371181450187906,1.18971265847717,5334,3,3
+F3_profile_degree,Student profile,age,age,numeric,0.04766512776635526,1.0488193760237723,5334,3,3
+F3_profile_degree,Student profile,degree_score_ratio,degree_score_ratio,numeric,0.05281406175903985,1.05423360455221,5334,3,3
+F3_profile_degree,Prior history,days_since_last_start,missingindicator_days_since_last_start,numeric,-0.2588669436306035,0.7719257258454457,5334,3,3
+F3_profile_degree,Prior history,days_since_last_end,missingindicator_days_since_last_end,numeric,0.09031643592634553,1.0945205745448,5334,3,2
+F3_profile_degree,Prior history,prior_noncompletion_rate,missingindicator_prior_noncompletion_rate,numeric,0.09031643592634553,1.0945205745448,5334,3,2
+F3_profile_degree,Student profile,age,missingindicator_age,numeric,-0.007764717898876888,0.9922653496508045,5334,3,3
+F3_profile_degree,Student profile,degree_score_ratio,missingindicator_degree_score_ratio,numeric,0.11931284685383926,1.1267223546999854,5334,3,3
+F3_profile_degree,Program,program_main_category,program_main_category_ABIR,category,-0.31688106920926035,0.7284173812294822,184,3,3
+F3_profile_degree,Program,program_main_category,program_main_category_APMR,category,-0.152649918033678,0.8584301901429683,1118,3,2
+F3_profile_degree,Program,program_main_category,program_main_category_CAUF,category,-0.019990861732697655,0.9802076306651687,2043,3,0
+F3_profile_degree,Program,program_main_category,program_main_category_DTFH,category,-0.2551394605862942,0.7748084351873702,33,3,3
+F3_profile_degree,Program,program_main_category,program_main_category_GRST,category,-0.017927007603255163,0.9822327252625286,191,3,1
+F3_profile_degree,Program,program_main_category,program_main_category_INFA,category,0.29178375346531993,1.338813472559838,162,2,2
+F3_profile_degree,Program,program_main_category,program_main_category_PCRF,category,0.1054929796545495,1.1112583030782954,1195,3,2
+F3_profile_degree,Program,program_main_category,program_main_category_TOSL,category,0.5126518011455046,1.669713076428192,378,3,3
+F3_profile_degree,Program,program_main_category,program_main_category_infrequent_sklearn,category,-0.1518565851394515,0.8591114812598002,30,3,3
+F3_profile_degree,Program,program_sub_category,program_sub_category_ASCW,category,0.013617501896530918,1.0137106423754956,36,1,1
+F3_profile_degree,Program,program_sub_category,program_sub_category_CRDP,category,0.41947059423915367,1.5211560336461027,232,3,3
+F3_profile_degree,Program,program_sub_category,program_sub_category_ERST,category,-0.037409049066210384,0.9632820251364621,107,2,2
+F3_profile_degree,Program,program_sub_category,program_sub_category_INFA,category,-0.28523682881251095,0.7518361767643211,475,3,3
+F3_profile_degree,Program,program_sub_category,program_sub_category_KLTM,category,-0.2056172856629909,0.8141446014779232,92,1,1
+F3_profile_degree,Program,program_sub_category,program_sub_category_PCRF,category,0.1054929796545495,1.1112583030782954,1195,3,2
+F3_profile_degree,Program,program_sub_category,program_sub_category_QTDY,category,0.10949583875302969,1.1157154281580428,49,3,2
+F3_profile_degree,Program,program_sub_category,program_sub_category_SRTA,category,-0.009582975811658987,0.990462794578847,579,3,2
+F3_profile_degree,Program,program_sub_category,program_sub_category_SWPS,category,0.2615357536016065,1.2989233819308197,1513,3,3
+F3_profile_degree,Program,program_sub_category,program_sub_category_TOSL,category,-0.2671936646778809,0.7655248019943696,240,3,1
+F3_profile_degree,Program,program_sub_category,program_sub_category___missing__,category,-0.10908923215288388,0.8966504038824723,816,3,3
+F3_profile_degree,Program,program_technology_type,program_technology_type___missing__,category,0.06824869716218539,1.0706315383974352,2464,3,2
+F3_profile_degree,Program,program_technology_type,program_technology_type_تقليدية,category,0.003977589681249805,1.0039855107899105,2170,3,3
+F3_profile_degree,Program,program_technology_type,program_technology_type_داعمة,category,0.08755689398193085,1.0915043627059156,311,3,3
+F3_profile_degree,Program,program_technology_type,program_technology_type_ناشئة,category,-0.1642995488646293,0.8484878202459956,389,3,3
+F3_profile_degree,Program,program_skill_level,program_skill_level___missing__,category,-0.3947423931372481,0.6738536062053369,1317,3,3
+F3_profile_degree,Program,program_skill_level,program_skill_level_مبتدئ,category,0.06143415723168683,1.0633604796260783,1810,3,2
+F3_profile_degree,Program,program_skill_level,program_skill_level_متقدم,category,0.19879634390717937,1.2199334937104636,509,2,2
+F3_profile_degree,Program,program_skill_level,program_skill_level_متوسط,category,0.12999552395911806,1.1388232858936287,1698,3,3
+F3_profile_degree,Program,program_presentation_method,program_presentation_method_حضوري,category,0.05114288455503808,1.0524732647141888,4067,3,3
+F3_profile_degree,Program,program_presentation_method,program_presentation_method_عن بعد,category,-0.05565925259430324,0.9458613807968757,1267,3,3
+F3_profile_degree,Student profile,education_level,education_level_البكالوريوس,category,0.05080911256729918,1.05212203723879,4377,3,3
+F3_profile_degree,Student profile,education_level,education_level_الدبلوم,category,-0.035574729467625674,0.9650506138166717,271,3,2
+F3_profile_degree,Student profile,education_level,education_level_الماجستير,category,-0.1593245308905006,0.8527195802152184,385,3,3
+F3_profile_degree,Student profile,education_level,education_level_ثانوي,category,0.28159466753318496,1.3252414477220709,255,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty___missing__,category,-0.21053431403587639,0.8101512551171514,304,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty_إدارة الأعمال,category,-0.085840241389322,0.9177408365101137,49,2,2
+F3_profile_degree,Student profile,education_specialty,education_specialty_الأمن السيبراني,category,-0.29699318089634535,0.743049079273356,75,2,2
+F3_profile_degree,Student profile,education_specialty,education_specialty_الحاسب الآلي,category,-0.09502411190985739,0.9093510080143542,32,2,2
+F3_profile_degree,Student profile,education_specialty,education_specialty_الرياضيات,category,-0.2655931823390534,0.7667509919057998,35,2,2
+F3_profile_degree,Student profile,education_specialty,education_specialty_الهندسة الكهربائية,category,-0.10584359957639079,0.899565329472916,50,2,2
+F3_profile_degree,Student profile,education_specialty,education_specialty_تصميم المنتجات,category,0.5139114177456905,1.671817599904903,63,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty_تقنية المعلومات,category,0.10718210432442812,1.1131369430745452,776,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty_شبكات الحاسب الآلي,category,-0.014583412018416324,0.9855224108903822,122,2,1
+F3_profile_degree,Student profile,education_specialty,education_specialty_علوم الحاسب,category,-0.06925260349632027,0.9330909482701981,1546,3,2
+F3_profile_degree,Student profile,education_specialty,education_specialty_نظم المعلومات,category,0.09420079531697362,1.098780353717335,547,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty_نظم المعلومات الإدارية,category,0.060539842685379645,1.0624099259915059,167,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty_نظم المعلومات الحاسوبية,category,0.0778731364447371,1.0809855123055505,136,3,1
+F3_profile_degree,Student profile,education_specialty,education_specialty_هندسة البرمجيات,category,-0.13769702626647043,0.8713626517531646,184,3,3
+F3_profile_degree,Student profile,education_specialty,education_specialty_هندسة الحاسب,category,-0.08303158621898381,0.920322077266354,134,3,1
+F3_profile_degree,Student profile,education_specialty,education_specialty_infrequent_sklearn,category,0.2967897540027665,1.3455323769110807,931,3,3
+F3_profile_degree,Student profile,college,college___missing__,category,0.03292595932583865,1.0334740172955035,3559,3,2
+F3_profile_degree,Student profile,college,college_الأعمال والإدارة والقانون,category,-0.03696039866877211,0.9637142989625458,82,2,1
+F3_profile_degree,Student profile,college,college_العلوم الطبيعية والرياضيات والإحصاء,category,-0.08034120158711329,0.9228014313519685,46,2,2
+F3_profile_degree,Student profile,college,college_الفنون والعلوم الإنسانية,category,-0.04598431376976418,0.9550569433163169,30,1,0
+F3_profile_degree,Student profile,college,college_الهندسة والتصنيع والبناء,category,0.07621990959926067,1.0791998744759368,34,1,0
+F3_profile_degree,Student profile,college,college_تكنولوجيا الاتصالات والمعلومات,category,0.002194156574325522,1.002196565497391,1549,3,2
+F3_profile_degree,Student profile,college,college_infrequent_sklearn,category,0.04742952048696298,1.0485722956521233,34,3,1
+F3_profile_degree,Student profile,degree_score_system,degree_score_system_100,category,0.04890194133127874,1.0501173725796038,313,3,3
+F3_profile_degree,Student profile,degree_score_system,degree_score_system_4,category,0.10981713158129028,1.116073957116797,1113,3,2
+F3_profile_degree,Student profile,degree_score_system,degree_score_system_5,category,-0.0006457294238444053,0.9993544790145327,3837,3,2
+F3_profile_degree,Student profile,degree_score_system,degree_score_system___missing__,category,-0.16258971152798754,0.8499398374035597,71,3,3
+F3_profile_degree,Student profile,employment_status,employment_status___missing__,category,-0.4941170337755978,0.6101093755084684,390,3,3
+F3_profile_degree,Student profile,employment_status,employment_status_خريج,category,-0.0954067022832666,0.9090031656174571,859,3,3
+F3_profile_degree,Student profile,employment_status,employment_status_طالب,category,0.2541576132072502,1.2893750107841662,861,3,3
+F3_profile_degree,Student profile,employment_status,employment_status_عمل حر,category,0.13374495516576293,1.1431012403969638,61,2,0
+F3_profile_degree,Student profile,employment_status,employment_status_غير موظف,category,0.0030513697329909166,1.0030560299003737,835,3,1
+F3_profile_degree,Student profile,employment_status,employment_status_موظف,category,0.09825544577651368,1.103244568282244,2264,3,3
+F3_profile_degree,Student profile,employment_status,employment_status_موظف - طالب,category,0.0957979841370833,1.100536715661504,64,2,0
+F3_profile_degree,Student profile,job_type,job_type___missing__,category,0.10216535798414637,1.1075666015670684,4023,3,3
+F3_profile_degree,Student profile,job_type,job_type_تدريب,category,0.032703766370033055,1.033244412158119,320,3,2
+F3_profile_degree,Student profile,job_type,job_type_تطوع,category,-0.09742485598169941,0.9071705074318529,33,1,1
+F3_profile_degree,Student profile,job_type,job_type_دوام جزئي,category,0.16237250892280164,1.1762983413458776,37,2,1
+F3_profile_degree,Student profile,job_type,job_type_دوام كامل,category,-0.20433314533454405,0.8151907489501881,921,3,3
+F3_profile_degree,Student profile,still_working,still_working_No,category,-0.1611096329183476,0.8511987465888426,479,3,2
+F3_profile_degree,Student profile,still_working,still_working_Yes,category,0.05442790689493967,1.0559363479395198,832,3,0
+F3_profile_degree,Student profile,still_working,still_working___missing__,category,0.10216535798414297,1.1075666015670649,4023,3,3
+F3_profile_degree,Completed degree,completed_degree,completed_degree_لا,category,1.4876270853213758,4.426579152071455,1049,3,3
+F3_profile_degree,Completed degree,completed_degree,completed_degree_نعم,category,-1.4921434533606417,0.22489009711901517,4285,3,3

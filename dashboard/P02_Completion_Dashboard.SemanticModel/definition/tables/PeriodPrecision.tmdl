@@ -1,0 +1,85 @@
+table PeriodPrecision
+	lineageTag: eed3418a-9c47-5384-85b5-c83db7e7ca73
+
+	measure 'PeriodPrecision: F1 Strict' = SUM(PeriodPrecision[F1 Strict])
+		formatString: 0.000
+		lineageTag: 7743db0c-e858-5c1c-b66d-5be76a711bba
+
+	measure 'PeriodPrecision: F2 Profile' = SUM(PeriodPrecision[F2 Profile])
+		formatString: 0.000
+		lineageTag: bc81cbee-157b-5af9-969e-aa990f329be4
+
+	measure 'PeriodPrecision: F3 Profile + Degree' = SUM(PeriodPrecision[F3 Profile + Degree])
+		formatString: 0.000
+		lineageTag: 7f81658d-8138-5e3f-b06f-25a554b122c4
+
+	measure 'PeriodPrecision: Degree rule' = SUM(PeriodPrecision[Degree rule])
+		formatString: 0.000
+		lineageTag: 85b301a5-8811-5ead-a496-89d0f38849fc
+
+	measure 'PeriodPrecision: Dummy (flag everyone)' = SUM(PeriodPrecision[Dummy (flag everyone)])
+		formatString: 0.000
+		lineageTag: 1bddf303-63fe-599d-9fd6-39da807588e3
+
+	column Period
+		dataType: string
+		lineageTag: c5ddb537-1075-5ea5-8430-78a724274130
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 670a1b93-6e63-5799-979f-956f91a2fe02
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'F1 Strict'
+		dataType: double
+		formatString: 0.000
+		lineageTag: d913893b-0c29-52de-bac5-bdef3fb48544
+		summarizeBy: none
+		sourceColumn: F1 Strict
+
+	column 'F2 Profile'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 28686882-1dab-58ce-8d43-2b2a36c2caf0
+		summarizeBy: none
+		sourceColumn: F2 Profile
+
+	column 'F3 Profile + Degree'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c7c7feb2-cc6e-53d5-8068-9dd7b1a856d6
+		summarizeBy: none
+		sourceColumn: F3 Profile + Degree
+
+	column 'Degree rule'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6d367952-5665-5b13-858d-7e37a4614e3e
+		summarizeBy: none
+		sourceColumn: Degree rule
+
+	column 'Dummy (flag everyone)'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 8e691583-f2ad-5ea9-855b-f0bcd00b13f9
+		summarizeBy: none
+		sourceColumn: Dummy (flag everyone)
+
+	partition PeriodPrecision = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Period" = text, #"Order" = Int64.Type, #"F1 Strict" = number, #"F2 Profile" = number, #"F3 Profile + Degree" = number, #"Degree rule" = number, #"Dummy (flag everyone)" = number], {
+				        {"Jan-Mar 2023", 1, 0.223086, 0.236142, 0.532793, 0.470928, 0.18094},
+				        {"Apr-Jun 2023", 2, 0.270556, 0.290753, 0.524579, 0.395709, 0.171293},
+				        {"Jul-Sep 2023", 3, 0.191047, 0.185525, 0.470771, 0.296117, 0.095928},
+				        {"Oct 2023 on (final)", 4, 0.252439, 0.272928, 0.553404, 0.38674, 0.153922}
+				    })
+				in
+				    Source
+

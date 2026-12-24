@@ -1,0 +1,74 @@
+table Facts
+	lineageTag: 812f6eb0-6bd8-550c-aaa8-40431071bb5b
+
+	measure 'Fact: Enrollments' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Enrollments")
+		formatString: #,0
+		lineageTag: d420888a-c22c-53b8-bd22-c18e06b012a1
+
+	measure 'Fact: Students' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Students")
+		formatString: #,0
+		lineageTag: 1ab3f1e1-bd8a-5d93-a2a7-e3ed1202b5a4
+
+	measure 'Fact: Programs' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Programs")
+		formatString: #,0
+		lineageTag: 01d0374f-5eee-5bfe-a72c-f99db920b61c
+
+	measure 'Fact: Cohorts' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Cohorts")
+		formatString: #,0
+		lineageTag: 18620bff-3518-545b-ab02-362870b31dae
+
+	measure 'Fact: Did not complete' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Did not complete")
+		formatString: #,0
+		lineageTag: 9e7a9863-2453-5e5b-99ef-125dd44f172b
+
+	measure 'Fact: Raw rows' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Raw rows")
+		formatString: #,0
+		lineageTag: c027a5c6-a38e-539c-a19a-ade652a80caf
+
+	measure 'Fact: Duplicates removed' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Duplicates removed")
+		formatString: #,0
+		lineageTag: d8a90803-7227-54c3-b3ef-fd937e70c9a9
+
+	measure 'Fact: Repeat rows' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Repeat rows")
+		formatString: #,0
+		lineageTag: c455d80c-1862-578d-92d3-825b7ddc4926
+
+	measure 'Fact: Conflicting rows' = CALCULATE(SUM(Facts[Value]), Facts[Fact] = "Conflicting rows")
+		formatString: #,0
+		lineageTag: b2db2f95-86c9-5587-a0b9-5cccc55d1b32
+
+	measure 'Non-completion rate' = DIVIDE([Fact: Did not complete], [Fact: Enrollments])
+		formatString: 0.0%
+		lineageTag: cdfbc0de-9aeb-5a77-84a1-76cc877194ed
+
+	column Fact
+		dataType: string
+		lineageTag: fb0dcd8d-16a5-5b7e-8ecd-902b9aed7d14
+		summarizeBy: none
+		sourceColumn: Fact
+
+	column Value
+		dataType: int64
+		formatString: #,0
+		lineageTag: 07946f87-83ec-5ac8-9239-3a35bf65941d
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition Facts = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Fact" = text, #"Value" = Int64.Type], {
+				        {"Enrollments", 6500},
+				        {"Students", 5196},
+				        {"Programs", 223},
+				        {"Cohorts", 260},
+				        {"Did not complete", 1039},
+				        {"Raw rows", 6548},
+				        {"Duplicates removed", 48},
+				        {"Repeat rows", 155},
+				        {"Conflicting rows", 79}
+				    })
+				in
+				    Source
+

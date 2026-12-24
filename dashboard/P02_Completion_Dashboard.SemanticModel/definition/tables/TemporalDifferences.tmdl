@@ -1,0 +1,44 @@
+table TemporalDifferences
+	lineageTag: 5e126550-d184-558b-8123-05ac1cb457ac
+
+	column Comparison
+		dataType: string
+		lineageTag: 74680a4e-2b00-5922-956a-530ba0b40837
+		summarizeBy: none
+		sourceColumn: Comparison
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: cf784dff-f8eb-5bb1-a1d8-2eca3ab98c03
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'PR-AUC difference (95% CI)'
+		dataType: string
+		lineageTag: c8e46566-dd9b-5a41-be27-8b20d5513632
+		summarizeBy: none
+		sourceColumn: PR-AUC difference (95% CI)
+		sortByColumn: Order
+
+	column Reading
+		dataType: string
+		lineageTag: bd75b2c5-8166-5adb-8a5d-a83b55bc2d28
+		summarizeBy: none
+		sourceColumn: Reading
+
+	partition TemporalDifferences = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Comparison" = text, #"Order" = Int64.Type, #"PR-AUC difference (95% CI)" = text, #"Reading" = text], {
+				        {"F1 Strict vs Dummy (flag everyone)", 1, "+0.099  [+0.019, +0.206]", "Better"},
+				        {"F2 Profile vs F1 Strict", 2, "+0.020  [-0.015, +0.057]", "Not separated"},
+				        {"F3 Profile + Degree vs F2 Profile", 3, "+0.280  [+0.188, +0.368]", "Better"},
+				        {"F3 Profile + Degree vs F1 Strict", 4, "+0.301  [+0.200, +0.391]", "Better"},
+				        {"F3 Profile + Degree vs Degree rule", 5, "+0.167  [+0.087, +0.249]", "Better"}
+				    })
+				in
+				    Source
+

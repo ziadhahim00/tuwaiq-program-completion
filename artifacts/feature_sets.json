@@ -1,0 +1,90 @@
+{
+  "F1_strict": {
+    "numeric": [
+      "program_days",
+      "start_month_sin",
+      "start_month_cos",
+      "prior_started_count",
+      "prior_ongoing_count",
+      "prior_same_category_count",
+      "prior_same_program_count",
+      "days_since_last_start",
+      "prior_finished_count",
+      "days_since_last_end",
+      "prior_noncompletion_count",
+      "prior_noncompletion_rate"
+    ],
+    "categorical": [
+      "program_main_category",
+      "program_sub_category",
+      "program_technology_type",
+      "program_skill_level",
+      "program_presentation_method"
+    ]
+  },
+  "F2_profile": {
+    "numeric": [
+      "program_days",
+      "start_month_sin",
+      "start_month_cos",
+      "prior_started_count",
+      "prior_ongoing_count",
+      "prior_same_category_count",
+      "prior_same_program_count",
+      "days_since_last_start",
+      "prior_finished_count",
+      "days_since_last_end",
+      "prior_noncompletion_count",
+      "prior_noncompletion_rate",
+      "age",
+      "degree_score_ratio"
+    ],
+    "categorical": [
+      "program_main_category",
+      "program_sub_category",
+      "program_technology_type",
+      "program_skill_level",
+      "program_presentation_method",
+      "education_level",
+      "education_specialty",
+      "college",
+      "degree_score_system",
+      "employment_status",
+      "job_type",
+      "still_working"
+    ]
+  },
+  "F3_profile_degree": {
+    "numeric": [
+      "program_days",
+      "start_month_sin",
+      "start_month_cos",
+      "prior_started_count",
+      "prior_ongoing_count",
+      "prior_same_category_count",
+      "prior_same_program_count",
+      "days_since_last_start",
+      "prior_finished_count",
+      "days_since_last_end",
+      "prior_noncompletion_count",
+      "prior_noncompletion_rate",
+      "age",
+      "degree_score_ratio"
+    ],
+    "categorical": [
+      "program_main_category",
+      "program_sub_category",
+      "program_technology_type",
+      "program_skill_level",
+      "program_presentation_method",
+      "education_level",
+      "education_specialty",
+      "college",
+      "degree_score_system",
+      "employment_status",
+      "job_type",
+      "still_working",
+      "completed_degree"
+    ]
+  }
+}

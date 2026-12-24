@@ -1,0 +1,126 @@
+{
+  "validation_1": {
+    "opens": "2023-01-01",
+    "closes_before": "2023-04-01",
+    "train": {
+      "records": 1296,
+      "y1": 206,
+      "first_start": "2022-06-05",
+      "last_start": "2022-12-25",
+      "last_end": "2022-12-29",
+      "cohorts": 53
+    },
+    "embargo": {
+      "records": 119,
+      "y1": 14
+    },
+    "evaluate": {
+      "records": 1596,
+      "y1": 286,
+      "first_start": "2023-01-01",
+      "last_start": "2023-03-30",
+      "last_end": "2023-12-28",
+      "cohorts": 60,
+      "records_of_students_in_train": 114,
+      "records_of_programs_in_train": 87,
+      "usable_for_decisions": 1553
+    },
+    "unused_future": {
+      "records": 3489,
+      "y1": 533
+    }
+  },
+  "validation_2": {
+    "opens": "2023-04-01",
+    "closes_before": "2023-07-01",
+    "train": {
+      "records": 2872,
+      "y1": 472,
+      "first_start": "2022-06-05",
+      "last_start": "2023-03-19",
+      "last_end": "2023-03-30",
+      "cohorts": 110
+    },
+    "embargo": {
+      "records": 139,
+      "y1": 34
+    },
+    "evaluate": {
+      "records": 1341,
+      "y1": 266,
+      "first_start": "2023-04-02",
+      "last_start": "2023-06-11",
+      "last_end": "2023-11-02",
+      "cohorts": 53,
+      "records_of_students_in_train": 214,
+      "records_of_programs_in_train": 72,
+      "usable_for_decisions": 1261
+    },
+    "unused_future": {
+      "records": 2148,
+      "y1": 267
+    }
+  },
+  "validation_3": {
+    "opens": "2023-07-01",
+    "closes_before": "2023-10-01",
+    "train": {
+      "records": 4184,
+      "y1": 709,
+      "first_start": "2022-06-05",
+      "last_start": "2023-06-11",
+      "last_end": "2023-06-22",
+      "cohorts": 165
+    },
+    "embargo": {
+      "records": 168,
+      "y1": 63
+    },
+    "evaluate": {
+      "records": 1128,
+      "y1": 110,
+      "first_start": "2023-07-09",
+      "last_start": "2023-09-17",
+      "last_end": "2023-10-19",
+      "cohorts": 49,
+      "records_of_students_in_train": 171,
+      "records_of_programs_in_train": 177,
+      "usable_for_decisions": 1105
+    },
+    "unused_future": {
+      "records": 1020,
+      "y1": 157
+    }
+  },
+  "final": {
+    "opens": "2023-10-01",
+    "closes_before": null,
+    "train": {
+      "records": 5334,
+      "y1": 823,
+      "first_start": "2022-06-05",
+      "last_start": "2023-09-17",
+      "last_end": "2023-09-28",
+      "cohorts": 215
+    },
+    "embargo": {
+      "records": 146,
+      "y1": 59
+    },
+    "evaluate": {
+      "records": 1020,
+      "y1": 157,
+      "first_start": "2023-10-01",
+      "last_start": "2024-01-15",
+      "last_end": "2024-01-25",
+      "cohorts": 41,
+      "records_of_students_in_train": 186,
+      "records_of_programs_in_train": 283,
+      "usable_for_decisions": 0
+    },
+    "unused_future": {
+      "records": 0,
+      "y1": 0
+    }
+  }
+}

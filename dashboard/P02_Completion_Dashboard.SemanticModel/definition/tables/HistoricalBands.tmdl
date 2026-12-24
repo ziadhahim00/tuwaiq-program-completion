@@ -1,0 +1,55 @@
+table HistoricalBands
+	lineageTag: 9da349b5-073f-5acb-b7c5-974b99486457
+
+	measure 'HistoricalBands records' = SUM(HistoricalBands[Records])
+		formatString: #,0
+		lineageTag: 397f2a99-fb61-5f8d-a3d2-e50a7eeef906
+
+	measure 'HistoricalBands non-completions' = SUM(HistoricalBands[Did not complete])
+		formatString: #,0
+		lineageTag: d99091cf-8eed-5057-8bfd-8f98760b473b
+
+	measure 'HistoricalBands rate' = DIVIDE(SUM(HistoricalBands[Did not complete]), SUM(HistoricalBands[Records]))
+		formatString: 0.0%
+		lineageTag: 25961fb7-3e4c-512f-81b9-074ee053829f
+
+	column Label
+		dataType: string
+		lineageTag: c55d9a33-77dd-5398-8b1b-92e4e4662cc4
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 9520ab14-5912-5104-9e43-ba2c760052ad
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: ef1c8a07-b727-5475-a9c5-f1f74033fa30
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Did not complete'
+		dataType: int64
+		formatString: #,0
+		lineageTag: a24ef275-3c1e-5825-9980-02a7a47c215c
+		summarizeBy: none
+		sourceColumn: Did not complete
+
+	partition HistoricalBands = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Records" = Int64.Type, #"Did not complete" = Int64.Type], {
+				        {"Low", 1, 970, 38},
+				        {"Medium", 2, 93, 17},
+				        {"High", 3, 237, 153}
+				    })
+				in
+				    Source
+

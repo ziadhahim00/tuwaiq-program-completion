@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "slThreshold",
+  "position": {
+    "x": 1062,
+    "y": 8,
+    "z": 3000,
+    "height": 56,
+    "width": 198,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistoricalThresholds"
+                    }
+                  },
+                  "Property": "Threshold"
+                }
+              },
+              "queryRef": "HistoricalThresholds.Threshold",
+              "nativeQueryRef": "CatBoost threshold",
+              "displayName": "CatBoost threshold",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

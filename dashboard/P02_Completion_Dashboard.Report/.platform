@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "P02_Completion_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4bc9337e-4154-5afa-98d6-7bce07025561"
+  }
+}

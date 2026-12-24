@@ -1,0 +1,64 @@
+table GroupImportance
+	lineageTag: fc361b0e-f753-5269-90c4-6a380fc5ab4f
+
+	measure 'GroupImportance: F1 Strict' = SUM(GroupImportance[F1 Strict])
+		formatString: 0.000
+		lineageTag: 5994966d-f0ca-5dca-8e53-0d0aa150cb49
+
+	measure 'GroupImportance: F2 Profile' = SUM(GroupImportance[F2 Profile])
+		formatString: 0.000
+		lineageTag: 69f3baf1-5771-5190-a379-f4e969af2f70
+
+	measure 'GroupImportance: F3 Profile + Degree' = SUM(GroupImportance[F3 Profile + Degree])
+		formatString: 0.000
+		lineageTag: 7ceeb26e-0d78-5606-acec-a73003148568
+
+	column Label
+		dataType: string
+		lineageTag: 8c0ba7b2-0008-5f7f-be7b-84bf0aefed16
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 0c129f43-2795-5362-9ffd-ef57c49ff933
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'F1 Strict'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 2b0453b2-5ed5-50bb-b942-f4779e17183b
+		summarizeBy: none
+		sourceColumn: F1 Strict
+
+	column 'F2 Profile'
+		dataType: double
+		formatString: 0.000
+		lineageTag: f43b585a-c792-5a28-b7a1-fe8f17e81803
+		summarizeBy: none
+		sourceColumn: F2 Profile
+
+	column 'F3 Profile + Degree'
+		dataType: double
+		formatString: 0.000
+		lineageTag: d8662aa2-d175-51e3-89d5-46c4194b2f31
+		summarizeBy: none
+		sourceColumn: F3 Profile + Degree
+
+	partition GroupImportance = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"F1 Strict" = number, #"F2 Profile" = number, #"F3 Profile + Degree" = number], {
+				        {"Completed degree", 1, null, null, 0.329048},
+				        {"Prior history", 2, 0.05136, 0.051994, 0.060685},
+				        {"Program", 3, 0.040133, 0.033411, 0.033155},
+				        {"Student profile", 4, null, 0.0192, 0.019971},
+				        {"Start month", 5, 0.002216, 0.000464, -0.001537}
+				    })
+				in
+				    Source
+

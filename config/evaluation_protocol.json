@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "status": "Frozen in Sprint 1, before any model was trained. Any later change needs a new version and a stated reason.",
+  "prediction_moment": "End of the day before Program Start Date (D1)",
+  "outcome_availability": "Y is treated as known once Program End Date has passed (D3, assumption)",
+  "splits": {
+    "file": "artifacts/splits.csv",
+    "development": ["validation_1", "validation_2", "validation_3"],
+    "final": "final",
+    "training_records": "role == train only; embargo and unused_future records are never fitted or scored in that split",
+    "final_period_name": "retrospective temporal evaluation (not a sealed holdout)"
+  },
+  "feature_sets": {
+    "F1_strict": "primary, conservative",
+    "F2_profile": "conditional on profile fields being available at prediction time",
+    "F3_profile_degree": "conditional, as F2, plus Completed Degree"
+  },
+  "preprocessing": {
+    "fit_on": "training records of the current split only, refitted for every split",
+    "logistic_regression": "median imputation + missing indicators + standard scaling; one-hot, categories under 20 training rows grouped",
+    "random_forest": "same without scaling",
+    "catboost": "raw categories and missing values, training rows sorted by start date, has_time=True",
+    "target_encoding": "not allowed outside CatBoost's internal ordered statistics on training rows",
+    "resampling": "none (no SMOTE or other synthetic rows)"
+  },
+  "models": {
+    "dummy": {"rule": "constant score = training positive rate; at its threshold every record is flagged"},
+    "degree_rule": {"rule": "flag when completed_degree == 'لا'", "feature_sets": ["F3_profile_degree"]},
+    "logistic_regression": {"fixed": {"max_iter": 5000}, "grid": {"C": [0.01, 0.1, 1.0]}},
+    "random_forest": {"fixed": {"n_estimators": 500}, "grid": {"min_samples_leaf": [2, 5, 15]}},
+    "catboost": {"fixed": {"iterations": 500, "learning_rate": 0.05, "has_time": true}, "grid": {"depth": [4, 6], "l2_leaf_reg": [3, 10]}}
+  },
+  "class_weights": "none; the threshold handles the imbalance",
+  "early_stopping": "none, so validation records never influence a fit",
+  "seeds": {"main": 42, "stability_on_validation_only": [7, 2024]},
+  "metrics": {
+    "primary": "average precision (AP) for Y=1",
+    "secondary": ["F1", "precision", "recall", "ROC-AUC", "confusion matrix", "share flagged"],
+    "always_report": "positive rate of the period next to AP, because AP depends on it"
+  },
+  "decision_records": {
+    "rule": "model selection and thresholds use only validation records whose program ended before 2023-10-01 (not in the embargo role of the final split)",
+    "reason": "later outcomes were not yet known when the final period opened (D3)"
+  },
+  "selection": {
+    "score": "unweighted mean of AP over the three validation periods",
+    "hyperparameters": "highest score inside each model family and feature set",
+    "model_per_feature_set": "highest score; if a simpler family is within 0.01, take the simpler one",
+    "simplicity_order": ["logistic_regression", "random_forest", "catboost"],
+    "feature_sets_are_not_competitors": "F1, F2 and F3 are each reported; F1 stays primary whatever the scores"
+  },
+  "threshold": {
+    "data": "the selected configuration's predictions on the three validation periods, pooled",
+    "rule": "threshold with the highest F1; ties go to the higher threshold",
+    "frozen": "before the final period is scored"
+  },
+  "final_evaluation": {
+    "order": "selection and thresholds are written to a file first, then the final period is scored once",
+    "refit": "selected configuration on the final split's training records",
+    "reported": "for each feature set: the selected model, dummy, and degree_rule in F3",
+    "no_decisions_after": "no feature, model, hyperparameter or threshold may change after this step"
+  },
+  "uncertainty": {
+    "method": "bootstrap over cohorts (cohort_id), 2000 resamples, percentile 95% interval, seed 42",
+    "comparisons": "paired differences on the same resamples"
+  },
+  "slices": {
+    "columns": ["returning_student", "gender", "home_region"],
+    "minimum": {"records": 100, "positives": 20, "negatives": 20},
+    "below_minimum": "not reported"
+  },
+  "sensitivity": {
+    "D10": "refit and rescore the selected configurations without identical_except_y records; reported beside the main result, never replacing it"
+  },
+  "historical_results": "shown separately; never compared with the temporal results as if they were one experiment"
+}

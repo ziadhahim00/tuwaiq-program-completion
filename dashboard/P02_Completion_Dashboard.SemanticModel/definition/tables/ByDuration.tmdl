@@ -1,0 +1,57 @@
+table ByDuration
+	lineageTag: 4ac5e4aa-aa1e-57ff-affb-48ccdbce9a27
+
+	measure 'ByDuration records' = SUM(ByDuration[Records])
+		formatString: #,0
+		lineageTag: ff66ec29-7ce9-5635-861a-1e945c84ce56
+
+	measure 'ByDuration non-completions' = SUM(ByDuration[Did not complete])
+		formatString: #,0
+		lineageTag: 09e531c9-fc2f-5566-9431-dbe389f2063f
+
+	measure 'ByDuration rate' = DIVIDE(SUM(ByDuration[Did not complete]), SUM(ByDuration[Records]))
+		formatString: 0.0%
+		lineageTag: 60f77d34-bc66-592d-b9a6-49a5f2c3e60c
+
+	column Label
+		dataType: string
+		lineageTag: 36551c84-15fd-5f2a-a030-d642c0724a72
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: a9cb062b-2275-5974-878c-7289c73044c6
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: f4ce3855-f763-5284-9594-255bd67d383b
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Did not complete'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 39e48cd2-026c-5211-bf58-b7866cbc7271
+		summarizeBy: none
+		sourceColumn: Did not complete
+
+	partition ByDuration = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Records" = Int64.Type, #"Did not complete" = Int64.Type], {
+				        {"3–5 days", 1, 3046, 616},
+				        {"6–12 days", 2, 1614, 214},
+				        {"13–26 days", 3, 727, 79},
+				        {"27–60 days", 4, 901, 59},
+				        {"61+ days", 5, 212, 71}
+				    })
+				in
+				    Source
+

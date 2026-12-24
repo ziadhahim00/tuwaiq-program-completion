@@ -1,0 +1,54 @@
+table ByDelivery
+	lineageTag: baca6125-8a6a-5c10-bcec-f17ec8fdcae5
+
+	measure 'ByDelivery records' = SUM(ByDelivery[Records])
+		formatString: #,0
+		lineageTag: 6d3c830b-62d9-59cc-b489-0f2cbc85e0ab
+
+	measure 'ByDelivery non-completions' = SUM(ByDelivery[Did not complete])
+		formatString: #,0
+		lineageTag: e3d5bd32-8c2d-5ff9-a700-581ca123f219
+
+	measure 'ByDelivery rate' = DIVIDE(SUM(ByDelivery[Did not complete]), SUM(ByDelivery[Records]))
+		formatString: 0.0%
+		lineageTag: 3f76f1bd-dbfa-52cd-a4f4-1f027b48db9a
+
+	column Label
+		dataType: string
+		lineageTag: 51ab2dfd-c6ad-58b8-9e60-737511b8a4bf
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 1da5aaaf-7cba-5db4-ad37-59a15da9746d
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3917409d-720a-569b-84a4-08e0a39c1ee9
+		summarizeBy: none
+		sourceColumn: Records
+
+	column 'Did not complete'
+		dataType: int64
+		formatString: #,0
+		lineageTag: dc0f712a-55ad-5872-aeae-929a7f98db06
+		summarizeBy: none
+		sourceColumn: Did not complete
+
+	partition ByDelivery = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Label" = text, #"Order" = Int64.Type, #"Records" = Int64.Type, #"Did not complete" = Int64.Type], {
+				        {"In-person", 1, 4918, 673},
+				        {"Remote", 2, 1582, 366}
+				    })
+				in
+				    Source
+
